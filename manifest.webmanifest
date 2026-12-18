@@ -1,0 +1,16 @@
+{
+  "name": "KRA & Accounting Formula Mastery",
+  "short_name": "KRA Mastery",
+  "description": "Kenya payroll, tax, accounting ratios, loan and journal tools with a bookkeeping and Excel learning path.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#107C41",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
