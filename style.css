@@ -376,3 +376,27 @@ body.lg-dark #fontModal input:not([type=checkbox]):not([type=radio]),body.lg-dar
 body.lg-dark main table{color:#e2e8f0;}
 
   
+
+/* ===== Light sidebar (stays white in light and dark mode) ===== */
+#sidebar{background-color:#fff;color:#475569;border-right:1px solid #e2e8f0;}
+#sidebar .border-white\/10{border-color:#e2e8f0;}
+#sidebar .text-white{color:#0f172a;}
+#sidebar .text-slate-200{color:#334155;}
+#sidebar .text-slate-300{color:#475569;}
+#sidebar .text-slate-400,#sidebar .text-slate-500{color:#64748b;}
+#sidebar .text-emerald-400{color:#059669;}
+#sidebar .bg-white\/5{background-color:#f8fafc;}
+#sidebar .bg-white\/10{background-color:#f1f5f9;}
+#sidebar .bg-slate-800{background-color:#e2e8f0;}
+#sidebar .nav-item:not(.active):hover{background-color:#f1f5f9;color:#0f172a;}
+#sidebar .nav-item.active,#sidebar .nav-item.active .text-white,#sidebar .bg-excel-600{color:#fff;}
+#sidebar .nav-item.active .nav-num{color:#fff;}
+#sidebar #openFontSettingsBtn{background-color:#ecfdf5;border-color:#a7f3d0;color:#047857;}
+#sidebar #openFontSettingsBtn:hover{background-color:#107C41;border-color:#107C41;color:#fff;}
+#sidebar #signOutBtn,#sidebar #studyThemeBtn{background-color:#f1f5f9;border-color:#e2e8f0;color:#334155;}
+#sidebar #signOutBtn:hover{background-color:#C8102E;border-color:#C8102E;color:#fff;}
+#sidebar #studyThemeBtn:hover{background-color:#e2e8f0;}
+#sidebar #closeSidebarBtn:hover{background-color:#f1f5f9;color:#0f172a;}
+#sidebar #sidebarRoleBadge{background-color:#fef2f2;border-color:#fecaca;color:#be123c;}
+#sidebar .sidebar-scroll::-webkit-scrollbar-thumb{background:rgba(100,116,139,.35);}
+#sidebar .nav-item.active,#sidebar .nav-item.active:hover{background-color:#107C41;color:#fff;}
