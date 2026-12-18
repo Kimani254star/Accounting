@@ -1,96 +1,1228 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Ledger — Kenya Accountant &amp; Data Analyst Learning Path</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600;700&family=Lato:wght@400;700&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Work+Sans:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRA &amp; Accounting Formula Mastery (Excel Edition) - 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Load Inter, JetBrains Mono, and all requested Google Fonts equivalents -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Lato:wght@400;700;900&family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['var(--app-font)', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          },
+          colors: {
+            excel: {
+              50: '#F0FDF4',
+              100: '#DCFCE7',
+              500: '#16A34A',
+              600: '#107C41',
+              700: '#0D6635',
+              800: '#0A512A'
+            },
+            kra: {
+              50: '#FEF2F2',
+              100: '#FEE2E2',
+              600: '#C8102E',
+              700: '#A10D24'
+            },
+            sidebar: '#0F172A'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="bg-slate-100 text-slate-800 antialiased overflow-x-hidden app-font-global">
 
-<header class="cover">
-  <div class="inner">
-    <div class="eyebrow-line">CPA(K) &middot; KRA iTax &middot; eTIMS &middot; EXCEL &amp; DATA<span class="rule"></span>NAIROBI, KENYA</div>
-    <h1 class="title">The <em>Ledger</em><br>A Kenya Accountant &amp; Data Analyst Learning Path</h1>
-    <p class="subtitle">Bookkeeping fundamentals, the statutory system you'll file through, and an eight-week path from journal entry to financial statement — plus a twelve-week Excel data analyst track with seven working projects, advanced techniques, and a career plan.</p>
-    <div class="cover-stats">
-      <div class="cover-stat"><div class="num">8</div><div class="lbl">week accounting path</div></div>
-      <div class="cover-stat"><div class="num">6</div><div class="lbl">bookkeeping modules</div></div>
-      <div class="cover-stat"><div class="num">10</div><div class="lbl">statutory taxes</div></div>
-      <div class="cover-stat"><div class="num">5</div><div class="lbl">analyst phases</div></div>
-      <div class="cover-stat"><div class="num">7</div><div class="lbl">Excel projects</div></div>
-    </div>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[110] hidden items-center gap-2.5 rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-2xl border border-slate-700">
+    <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-excel-600 text-xs font-bold">&#10003;</span>
+    <span id="toastMsg">Formula copied!</span>
   </div>
-</header>
 
-<div class="layout">
+  <!-- FONT SETTINGS MODAL -->
+  <div id="fontModal" class="fixed inset-0 z-[105] hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Font Family Settings</h3>
+          <p class="text-xs text-slate-500">Choose from A&ndash;Y grouped fonts</p>
+        </div>
+        <button id="closeFontModalBtn" type="button" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700 transition" aria-label="Close font settings">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 overflow-y-auto">
+        <div class="flex items-center gap-2">
+          <input id="fontSearchInput" type="text" placeholder="Search font (e.g., Inter, Calibri, Roboto)..."
+            class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm outline-none focus:border-excel-600" />
+          <span id="fontCountBadge" class="shrink-0 rounded-lg bg-slate-100 px-2.5 py-2 text-xs font-bold text-slate-600">0 fonts</span>
+        </div>
+        <select id="fontSelect" size="8" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-excel-600"></select>
+        <div id="fontPreviewBox" class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Live Preview &bull; <span id="previewFontName">Inter</span></div>
+          <p class="text-base font-bold text-slate-900">KRA &amp; Accounting Formula Mastery (2026)</p>
+          <p class="text-xs text-slate-600">The quick brown fox jumps over the lazy dog. KES 120,000.00</p>
+        </div>
+        <!-- Global Application Toggle -->
+        <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3">
+          <div>
+            <div class="text-xs font-bold text-slate-800">Apply font globally</div>
+            <div class="text-[11px] text-slate-500">Includes body text, headings, buttons, and form inputs</div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="fontGlobalToggle" type="checkbox" checked class="sr-only peer" />
+            <div class="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-excel-600"></div>
+          </label>
+        </div>
 
-<nav class="tabs">
-  <div class="inner" id="tabNav">
-    <div class="nav-label">Contents</div>
-    <button data-pane="overview" class="active">01 / Overview</button>
-    <button data-pane="schedule">02 / Schedule</button>
-    <button data-pane="modules">03 / Bookkeeping</button>
-    <button data-pane="systems">04 / Kenya Systems</button>
-    <button data-pane="taxes">05 / Taxes</button>
-    <button data-pane="payroll">06 / Payroll</button>
-    <button data-pane="excel">07 / Excel</button>
-    <button data-pane="analyst">08 / Analyst Path</button>
-    <button data-pane="projects">09 / Excel Projects</button>
-    <button data-pane="advanced">10 / Advanced Excel</button>
-    <button data-pane="career">11 / Career</button>
-    <button data-pane="resources">12 / Resources</button>
-    <button data-pane="progress">13 / My Progress</button>
-    <button data-pane="settings" class="nav-settings">&#9881; Settings</button>
-    <button id="themeToggle" class="theme-toggle" type="button">&#9789; Dark</button>
-  </div>
-</nav>
+        <!-- Note on System Fonts -->
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          Web fonts (e.g., Inter, Roboto, Poppins, Lato, Montserrat, Open Sans, Merriweather, Nunito, Quicksand) load instantly on all devices. System fonts (e.g., Aptos, Calibri, Segoe UI, Wingdings) use installed device fonts with clean fallbacks.
+        </p>
+      </div>
 
-<div class="wrap">
-<main>
-
-  <!-- ============ OVERVIEW ============ -->
-  <section class="pane active" id="overview">
-    <h2 class="page-head">Who is an accountant, in this context</h2>
-    <p class="page-head-sub">The person responsible for a company's financial records, statutory tax compliance, payroll, and financial reporting — usually reporting to a Finance Manager, Controller, or MD.</p>
-
-    <div class="card">
-      <h3>What employers typically require</h3>
-      <div class="req-list">
-        <span class="req-chip">Bachelor's — Accounting / Finance / Commerce / Economics</span>
-        <span class="req-chip">CPA(K) or ACCA, active with ICPAK</span>
-        <span class="req-chip">KRA iTax working knowledge</span>
-        <span class="req-chip">eTIMS working knowledge</span>
-        <span class="req-chip">QuickBooks / Sage / SAP B1 / ERP</span>
-        <span class="req-chip">Excel — pivot tables, VLOOKUP/XLOOKUP</span>
-        <span class="req-chip">Power Query / Power BI (analyst roles)</span>
+      <!-- Modal Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-6 py-4 border-t border-slate-200 bg-slate-50">
+        <button id="resetFontBtn" type="button"
+          class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 px-4 py-2 text-xs font-bold text-slate-700 transition cursor-pointer">
+          Reset to Default (Inter)
+        </button>
+        <button id="doneFontBtn" type="button"
+          class="rounded-xl bg-excel-600 hover:bg-excel-700 px-5 py-2 text-xs font-bold text-white shadow-sm transition cursor-pointer">
+          Done
+        </button>
       </div>
     </div>
+  </div>
 
-    <h3 class="section-subhead">Core duties, A to G</h3>
-    <div class="duty-grid">
-      <div class="duty"><div class="letter">A</div><h4>Bookkeeping &amp; records</h4>
-        <ul><li>Journal entries → general ledger</li><li>Books of accounts per IFRS</li><li>Fixed asset register &amp; wear-and-tear schedules</li><li>Supporting docs for every transaction</li></ul></div>
-      <div class="duty"><div class="letter">B</div><h4>Payables &amp; receivables</h4>
-        <ul><li>Verify invoices vs. DN/LPO</li><li>Manage invoicing, chase overdue accounts</li><li>Reconcile supplier statements</li></ul></div>
-      <div class="duty"><div class="letter">C</div><h4>Bank &amp; cash</h4>
-        <ul><li>Bank reconciliations incl. M-Pesa Paybill/Till</li><li>Multi-currency (KES/USD) accounts</li><li>Cash flow monitoring</li></ul></div>
-      <div class="duty"><div class="letter">D</div><h4>Tax compliance</h4>
-        <ul><li>File statutory returns on iTax</li><li>Issue eTIMS invoices</li><li>Track deadlines &amp; remittances</li></ul></div>
-      <div class="duty"><div class="letter">E</div><h4>Payroll</h4>
-        <ul><li>Monthly payroll processing</li><li>PAYE, NSSF, SHIF, Housing Levy</li><li>Payroll records &amp; schedules</li></ul></div>
-      <div class="duty"><div class="letter">F</div><h4>Financial reporting</h4>
-        <ul><li>Monthly / quarterly / annual statements</li><li>Management accounts</li><li>Budgeting &amp; forecasting support</li></ul></div>
-      <div class="duty"><div class="letter">G</div><h4>Audit &amp; controls</h4>
-        <ul><li>Audit schedules &amp; reconciliations</li><li>Controls to safeguard assets</li><li>Record retention</li></ul></div>
+  <!-- ========================================================= -->
+  <!-- 1. FULL-VIEWPORT LOGIN GATE (Acacia Books Inspired)       -->
+  <!-- ========================================================= -->
+  <div id="loginGate" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 transition-opacity duration-300">
+    <div id="loginCard" class="relative w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-2xl grid grid-cols-1 md:grid-cols-12">
+
+      <!-- Left Panel: Royal Blue Gradient (#1D4ED8 to #2563EB) -->
+      <div class="relative md:col-span-6 bg-gradient-to-br from-[#1D4ED8] to-[#2563EB] text-white p-8 sm:p-10 flex flex-col justify-between overflow-hidden min-h-[260px] md:min-h-[490px]">
+        <!-- Floating translucent 3D radial-gradient spheres in corners -->
+        <div class="pointer-events-none absolute -bottom-20 -left-16 h-64 w-64 rounded-full sphere-bottom-left"></div>
+        <div class="pointer-events-none absolute bottom-6 -right-12 h-52 w-52 rounded-full sphere-bottom-right"></div>
+        <div class="pointer-events-none absolute top-14 right-14 h-16 w-16 rounded-full bg-white/10 blur-[1px]"></div>
+
+        <!-- Top Logo Badge -->
+        <div class="relative z-10 flex items-center gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-md">
+            <span class="login-serif text-sm font-extrabold text-excel-700 tracking-tight">AB</span>
+          </div>
+          <span class="login-serif text-base font-bold tracking-tight text-white">Acacia Books</span>
+        </div>
+
+        <!-- Welcome Copy -->
+        <div class="relative z-10 my-8 md:my-auto space-y-3">
+          <h2 class="login-serif text-3xl sm:text-4xl font-bold leading-tight text-white">Welcome back</h2>
+          <p class="login-serif text-base font-bold text-blue-50">Your whole business, in one place</p>
+          <p class="text-sm leading-relaxed text-blue-100/95 max-w-sm">
+            Accounting, inventory, invoicing and payroll stay where you left them. Sign in and carry on.
+          </p>
+        </div>
+
+        <!-- Footer Tag -->
+        <div class="relative z-10 text-[11px] font-medium text-blue-200/90">
+          KRA &amp; Accounting Formula Mastery (Excel Edition) &bull; 2026
+        </div>
+      </div>
+
+      <!-- Right Panel: Clean White Login Form -->
+      <div class="relative md:col-span-6 bg-white p-8 sm:p-10 flex flex-col justify-center">
+        <!-- Close icon shakes card to indicate login is required -->
+        <button id="loginCloseBtn" type="button" aria-label="Sign in required" title="Sign in required to access workspace"
+          class="absolute top-5 right-5 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <h3 class="login-serif text-xl font-bold text-slate-900 mb-6">Login</h3>
+
+        <form id="loginForm" class="space-y-4" novalidate>
+          <!-- Email Input -->
+          <div>
+            <label for="loginEmail" class="sr-only">Email Address</label>
+            <input id="loginEmail" type="email" value="adminacaciabooks@gmail.com" placeholder="Email address"
+              class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition" />
+          </div>
+
+          <!-- Company Input -->
+          <div>
+            <label for="loginCompany" class="sr-only">Company Name</label>
+            <input id="loginCompany" type="text" value="Tech Guru Limited" placeholder="Company Name"
+              class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition" />
+          </div>
+
+          <!-- Password Input -->
+          <div>
+            <label for="loginPassword" class="sr-only">Password</label>
+            <input id="loginPassword" type="password" placeholder="Password"
+              class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition" />
+            <p id="loginError" class="hidden mt-1.5 text-xs font-semibold text-kra-600"></p>
+          </div>
+
+          <!-- Role Dropdown -->
+          <div>
+            <label for="loginRole" class="sr-only">Role</label>
+            <select id="loginRole"
+              class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition">
+              <option value="Admin" selected>Admin</option>
+              <option value="Accountant">Accountant</option>
+              <option value="Tax Agent">Tax Agent</option>
+              <option value="Student">Student</option>
+            </select>
+          </div>
+
+          <!-- Remember Me Checkbox -->
+          <div class="flex items-center justify-between pt-0.5">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input id="loginRemember" type="checkbox" checked class="h-4 w-4 rounded border-slate-300 accent-[#2563EB] cursor-pointer" />
+              <span class="text-xs font-medium text-slate-700">Remember me</span>
+            </label>
+            <button id="quickDemoBtn" type="button" class="text-[11px] font-semibold text-slate-500 hover:text-[#2563EB] transition">
+              Quick Demo Sign-In
+            </button>
+          </div>
+
+          <!-- Full-width Royal Blue Login Button -->
+          <button type="submit"
+            class="w-full rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-[#1E40AF] py-2.5 text-sm font-bold text-white shadow-sm transition cursor-pointer">
+            Login
+          </button>
+
+          <!-- Forgot Password Link -->
+          <div class="pt-1">
+            <button id="forgotPasswordBtn" type="button" class="text-xs font-semibold text-[#1E40AF] hover:underline">
+              Forgot Password?
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <!-- ============ SCHEDULE ============ -->
-  <section class="pane" id="schedule">
+  <!-- ========================================================= -->
+  <!-- MOBILE SIDEBAR BACKDROP                                   -->
+  <!-- ========================================================= -->
+  <div id="sidebarBackdrop" class="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs hidden lg:hidden"></div>
+
+  <!-- ========================================================= -->
+  <!-- 2. FIXED LEFT SIDEBAR (260px on desktop, drawer on mobile)-->
+  <!-- ========================================================= -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-[260px] bg-sidebar text-slate-300 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out border-r border-slate-800 shadow-2xl lg:shadow-none">
+    <!-- Sidebar Header -->
+    <div class="flex items-center justify-between px-5 py-5 border-b border-white/10">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-excel-600 text-white font-extrabold text-sm shadow-lg shadow-excel-600/30">
+          KRA
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm font-extrabold text-white leading-tight truncate">KRA &amp; Excel Mastery</div>
+          <div class="text-[11px] font-semibold text-emerald-400 tracking-wide">2026 Edition</div>
+        </div>
+      </div>
+      <!-- Close button (mobile only) -->
+      <button id="closeSidebarBtn" type="button" class="lg:hidden rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white transition" aria-label="Close sidebar">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Navigation Label -->
+    <div class="px-5 pt-5 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+      Training Modules
+    </div>
+
+    <!-- 6 Numbered Sidebar Modules -->
+    <nav class="flex-1 overflow-y-auto sidebar-scroll px-3 space-y-1.5 pb-4">
+      <button type="button" data-module="payroll" class="nav-item active w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition bg-excel-600 text-white shadow-md shadow-excel-600/25">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white/20 text-xs font-extrabold">1</span>
+        <span class="truncate">Payroll &amp; PAYE (2026)</span>
+      </button>
+
+      <button type="button" data-module="cit" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">2</span>
+        <span class="truncate">Corporate Tax (CIT)</span>
+      </button>
+
+      <button type="button" data-module="other" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">3</span>
+        <span class="truncate">Other KRA Taxes</span>
+      </button>
+
+      <button type="button" data-module="ratios" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">4</span>
+        <span class="truncate">Accounting Ratios Lab</span>
+      </button>
+
+      <button type="button" data-module="deadlines" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">5</span>
+        <span class="truncate">KRA Deadlines</span>
+      </button>
+
+      <button type="button" data-module="quiz" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">6</span>
+        <span class="truncate">Quick Quiz</span>
+      </button>
+
+      <button type="button" data-module="itax" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">7</span>
+        <span class="truncate">iTax Portal Guide</span>
+      </button>
+    
+      <div class="px-2 pt-4 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+      Calculators &amp; Trackers
+    </div>
+      <button type="button" data-module="loan" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">8</span>
+        <span class="truncate">Loan Calculator</span>
+      </button>
+
+      <button type="button" data-module="journal" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">9</span>
+        <span class="truncate">Journal Entry Form</span>
+      </button>
+
+      <button type="button" data-module="schedule" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">10</span>
+        <span class="truncate">8-Week Study Schedule</span>
+      </button>
+
+      <button type="button" data-module="progress" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">11</span>
+        <span class="truncate">My Progress &amp; Notes</span>
+      </button>
+
+      <div class="px-2 pt-4 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+      Study Modules
+    </div>
+      <button type="button" data-module="bookkeeping" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">12</span>
+        <span class="truncate">Bookkeeping Fundamentals</span>
+      </button>
+
+      <button type="button" data-module="systems" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">13</span>
+        <span class="truncate">Kenya Systems</span>
+      </button>
+
+      <button type="button" data-module="formulas" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">14</span>
+        <span class="truncate">30 Excel Formulas</span>
+      </button>
+
+      <button type="button" data-module="advanced" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">15</span>
+        <span class="truncate">Advanced Excel</span>
+      </button>
+
+      <button type="button" data-module="projects" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">16</span>
+        <span class="truncate">Excel Projects (Live Demos)</span>
+      </button>
+
+      <button type="button" data-module="career" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">17</span>
+        <span class="truncate">Career Roadmap</span>
+      </button>
+
+      <button type="button" data-module="resources" class="nav-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+        <span class="nav-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-400">18</span>
+        <span class="truncate">Resources</span>
+      </button>
+    </nav>
+
+    <!-- Sidebar Footer: Logged-In User Card + Font Settings + Sign Out -->
+    <div class="p-3 border-t border-white/10 space-y-2.5">
+      <div class="rounded-xl bg-white/5 border border-white/10 p-3 space-y-2">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div id="sidebarCompany" class="text-xs font-bold text-white truncate">Tech Guru Limited</div>
+            <div id="sidebarEmail" class="text-[10px] text-slate-400 truncate mt-0.5">adminacaciabooks@gmail.com</div>
+          </div>
+          <span id="sidebarRoleBadge" class="shrink-0 rounded-full bg-kra-600/20 border border-kra-600/40 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-rose-300">
+            Admin
+          </span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="openFontSettingsBtn" type="button"
+            class="w-full flex items-center justify-center gap-1 rounded-lg bg-excel-600/20 hover:bg-excel-600 border border-excel-500/40 py-1.5 text-[11px] font-semibold text-emerald-300 hover:text-white transition cursor-pointer">
+            <span class="font-extrabold">Aa</span>
+            <span>Fonts</span>
+          </button>
+          <button id="signOutBtn" type="button"
+            class="w-full rounded-lg bg-white/10 hover:bg-kra-600 border border-white/10 py-1.5 text-[11px] font-semibold text-slate-200 hover:text-white transition cursor-pointer">
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <button id="studyThemeBtn" type="button"
+        class="w-full rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 py-2 text-[11px] font-semibold text-slate-200 transition cursor-pointer">&#9789; Dark mode</button>
+      <div class="rounded-xl bg-white/5 border border-white/10 px-3 py-2 flex items-center justify-between">
+        <div>
+          <div class="text-[11px] font-bold text-white">Updated for 2026</div>
+          <div id="sidebarFontLabel" class="text-[10px] text-slate-400 truncate max-w-[165px]">Font: Inter</div>
+        </div>
+        <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CONTENT WRAPPER                                      -->
+  <!-- ========================================================= -->
+  <div class="lg:pl-[260px] min-h-screen flex flex-col w-full">
+
+    <!-- Mobile Sticky Top Bar -->
+    <header class="sticky top-0 z-30 flex items-center justify-between bg-white border-b border-slate-200 px-4 py-3 lg:hidden shadow-xs">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="openSidebarBtn" type="button" class="rounded-lg border border-slate-200 bg-slate-50 p-2 text-slate-700 hover:bg-slate-100" aria-label="Open menu">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div class="min-w-0">
+          <div id="mobileModuleTitle" class="text-sm font-extrabold text-slate-900 truncate">1. Payroll &amp; PAYE (2026)</div>
+          <div class="text-[10px] font-semibold text-excel-600 uppercase tracking-wider">KRA &amp; Excel Mastery</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="mobileFontBtn" type="button" aria-label="Font Settings"
+          class="rounded-lg border border-slate-200 bg-slate-50 hover:bg-excel-50 hover:text-excel-700 px-2.5 py-1.5 text-xs font-extrabold text-slate-700 transition">
+          Aa
+        </button>
+        <span class="rounded-full bg-kra-50 border border-kra-100 px-2.5 py-1 text-[10px] font-bold text-kra-600">2026</span>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Area -->
+    <main class="flex-1 p-4 sm:p-6 lg:px-6 lg:py-8 w-full space-y-6">
+
+      <!-- ===================================================== -->
+      <!-- MODULE 1: PAYROLL & PAYE (2026)                       -->
+      <!-- ===================================================== -->
+      <section id="module-payroll" class="module-panel panel-anim space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <div>
+            <span class="inline-flex items-center rounded-full bg-excel-50 border border-excel-100 px-2.5 py-0.5 text-[11px] font-bold text-excel-700 uppercase tracking-wide">Module 1</span>
+            <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Payroll &amp; PAYE Calculator (2026)</h1>
+            <p class="text-sm text-slate-600 mt-1">NSSF Year 4 (up to KES 108,000), SHIF (2.75%, min 300), AHL (1.5%), NITA (KES 50 employer), and 2026 PAYE bands.</p>
+          </div>
+          <span class="inline-flex self-start sm:self-auto items-center rounded-xl bg-kra-50 border border-kra-100 px-3 py-1.5 text-xs font-bold text-kra-600">
+            Due: 9th of Next Month
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Input & Summary -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 space-y-4">
+              <div>
+                <label for="grossSalary" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Gross Monthly Salary (KES)</label>
+                <input id="grossSalary" type="number" min="0" step="500" value="120000"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-lg font-extrabold text-slate-900 focus:border-excel-600 focus:ring-2 focus:ring-excel-600/20 outline-none" />
+              </div>
+
+              <!-- Quick Presets -->
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-salary="30000" class="preset-salary rounded-lg bg-slate-100 hover:bg-excel-50 hover:text-excel-700 px-2.5 py-1 text-xs font-semibold text-slate-700 transition">30k</button>
+                <button type="button" data-salary="50000" class="preset-salary rounded-lg bg-slate-100 hover:bg-excel-50 hover:text-excel-700 px-2.5 py-1 text-xs font-semibold text-slate-700 transition">50k</button>
+                <button type="button" data-salary="100000" class="preset-salary rounded-lg bg-slate-100 hover:bg-excel-50 hover:text-excel-700 px-2.5 py-1 text-xs font-semibold text-slate-700 transition">100k</button>
+                <button type="button" data-salary="120000" class="preset-salary rounded-lg bg-slate-100 hover:bg-excel-50 hover:text-excel-700 px-2.5 py-1 text-xs font-semibold text-slate-700 transition">120k</button>
+                <button type="button" data-salary="250000" class="preset-salary rounded-lg bg-slate-100 hover:bg-excel-50 hover:text-excel-700 px-2.5 py-1 text-xs font-semibold text-slate-700 transition">250k</button>
+                <button type="button" data-salary="900000" class="preset-salary rounded-lg bg-slate-100 hover:bg-excel-50 hover:text-excel-700 px-2.5 py-1 text-xs font-semibold text-slate-700 transition">900k</button>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <input id="applyPersonalRelief" type="checkbox" checked class="h-4 w-4 rounded accent-excel-600" />
+                  <span class="text-xs font-semibold text-slate-700">Apply Personal Relief (KES 2,400)</span>
+                </label>
+              </div>
+
+              <!-- Highlighted Net Pay -->
+              <div class="rounded-2xl bg-gradient-to-br from-excel-600 to-emerald-700 p-4 text-white shadow-md">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Estimated Net Pay</div>
+                <div id="outNetPay" class="mt-1 text-3xl font-extrabold tracking-tight">KES 0.00</div>
+                <div class="mt-2 flex items-center justify-between text-xs text-emerald-100 border-t border-white/20 pt-2">
+                  <span>Total Employer Cost:</span>
+                  <span id="outEmployerCost" class="font-bold text-white">KES 0.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payslip Breakdown Table -->
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl bg-white shadow-sm border border-slate-200 overflow-hidden">
+              <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <h2 class="text-sm font-bold text-slate-800">Detailed Monthly Payslip Breakdown</h2>
+                <span class="text-[11px] font-semibold text-slate-500">Tax-Allowable Pre-PAYE</span>
+              </div>
+              <div class="divide-y divide-slate-100 text-sm">
+                <div class="flex justify-between px-5 py-2.5">
+                  <span class="font-semibold text-slate-700">Gross Salary</span>
+                  <span id="rowGross" class="font-mono font-bold text-slate-900">0.00</span>
+                </div>
+                <div class="flex justify-between px-5 py-2 bg-slate-50/50">
+                  <span class="text-slate-600">NSSF Tier I (6% up to 9,000)</span>
+                  <span id="rowNssf1" class="font-mono text-slate-800">0.00</span>
+                </div>
+                <div class="flex justify-between px-5 py-2 bg-slate-50/50">
+                  <span class="text-slate-600">NSSF Tier II (6% of 9,001 &ndash; 108,000)</span>
+                  <span id="rowNssf2" class="font-mono text-slate-800">0.00</span>
+                </div>
+                <div class="flex justify-between px-5 py-2.5">
+                  <span class="font-medium text-slate-700">Total Employee NSSF (Matched by Employer)</span>
+                  <span id="rowNssfTotal" class="font-mono font-semibold text-kra-600">- 0.00</span>
+                </div>
+                <div class="flex justify-between px-5 py-2.5">
+                  <span class="text-slate-700">SHIF (2.75% of Gross, min KES 300)</span>
+                  <span id="rowShif" class="font-mono font-semibold text-kra-600">- 0.00</span>
+                </div>
+                <div class="flex justify-between px-5 py-2.5">
+                  <span class="text-slate-700">AHL Employee (1.5% of Gross, Matched)</span>
+                  <span id="rowAhl" class="font-mono font-semibold text-kra-600">- 0.00</span>
+                </div>
+                <div class="flex justify-between px-5 py-2.5 bg-excel-50/60">
+                  <span class="font-bold text-excel-800">Taxable Pay</span>
+                  <span id="rowTaxable" class="font-mono font-bold text-excel-800">0.00</span>
+                </div>
+                <div class="flex justify-between px-5 py-2">
+                  <span class="text-slate-600">Gross PAYE (Before Relief)</span>
+                  <span id="rowGrossPaye" class="font-mono text-slate-800">0.00</span>
+                </div>
+                <div class="flex justify-between px-5 py-2">
+                  <span class="text-slate-600">Less: Personal Relief</span>
+                  <span id="rowRelief" class="font-mono text-excel-700">- 2,400.00</span>
+                </div>
+                <div class="flex justify-between px-5 py-2.5">
+                  <span class="font-bold text-slate-900">Net PAYE Payable</span>
+                  <span id="rowNetPaye" class="font-mono font-bold text-kra-600">- 0.00</span>
+                </div>
+                <div class="flex justify-between px-5 py-2.5 bg-slate-50 text-xs">
+                  <span class="text-slate-600">Employer-Only Contributions (NSSF Match + AHL Match + NITA KES 50)</span>
+                  <span id="rowEmployerExtra" class="font-mono font-bold text-slate-800">0.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Excel Formula Reference Cards -->
+        <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+            <span class="inline-block h-2.5 w-2.5 rounded-full bg-excel-600"></span>
+            Copyable Excel Formulas (Assuming Gross Salary is in cell <code class="rounded bg-slate-100 px-1.5 py-0.5 text-excel-700">B2</code>)
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="rounded-xl bg-slate-900 p-3.5 text-slate-100 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-emerald-400">NSSF Year 4 (Total Employee)</span>
+                <button type="button" data-formula="=MIN(B2,108000)*0.06" class="copy-btn rounded-md bg-white/10 hover:bg-excel-600 px-2 py-0.5 text-[10px] font-bold text-white transition">Copy</button>
+              </div>
+              <code class="block font-mono text-slate-200 break-all">=MIN(B2,108000)*0.06</code>
+            </div>
+
+            <div class="rounded-xl bg-slate-900 p-3.5 text-slate-100 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-emerald-400">SHIF (2.75%, Min KES 300)</span>
+                <button type="button" data-formula="=MAX(300,B2*0.0275)" class="copy-btn rounded-md bg-white/10 hover:bg-excel-600 px-2 py-0.5 text-[10px] font-bold text-white transition">Copy</button>
+              </div>
+              <code class="block font-mono text-slate-200 break-all">=MAX(300,B2*0.0275)</code>
+            </div>
+
+            <div class="rounded-xl bg-slate-900 p-3.5 text-slate-100 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-emerald-400">AHL Employee (1.5%)</span>
+                <button type="button" data-formula="=B2*0.015" class="copy-btn rounded-md bg-white/10 hover:bg-excel-600 px-2 py-0.5 text-[10px] font-bold text-white transition">Copy</button>
+              </div>
+              <code class="block font-mono text-slate-200 break-all">=B2*0.015</code>
+            </div>
+
+            <div class="rounded-xl bg-slate-900 p-3.5 text-slate-100 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-emerald-400">Net PAYE (Taxable Pay in F2)</span>
+                <button type="button" data-formula="=MAX(0,MIN(F2,24000)*0.1+MAX(0,MIN(F2-24000,8333))*0.25+MAX(0,MIN(F2-32333,467667))*0.3+MAX(0,MIN(F2-500000,300000))*0.325+MAX(0,F2-800000)*0.35-2400)" class="copy-btn rounded-md bg-white/10 hover:bg-excel-600 px-2 py-0.5 text-[10px] font-bold text-white transition">Copy</button>
+              </div>
+              <code class="block font-mono text-slate-200 break-all">=MAX(0,MIN(F2,24000)*0.1+MAX(0,MIN(F2-24000,8333))*0.25+MAX(0,MIN(F2-32333,467667))*0.3+MAX(0,MIN(F2-500000,300000))*0.325+MAX(0,F2-800000)*0.35-2400)</code>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- MODULE 2: CORPORATE TAX (CIT)                         -->
+      <!-- ===================================================== -->
+      <section id="module-cit" class="module-panel panel-anim hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <div>
+            <span class="inline-flex items-center rounded-full bg-excel-50 border border-excel-100 px-2.5 py-0.5 text-[11px] font-bold text-excel-700 uppercase tracking-wide">Module 2</span>
+            <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Corporate Income Tax (CIT) &amp; Instalments</h1>
+            <p class="text-sm text-slate-600 mt-1">Simulate an IT2C tax computation, capital allowances, tax credits, and quarterly instalment tax schedule.</p>
+          </div>
+          <span class="inline-flex self-start sm:self-auto items-center rounded-xl bg-kra-50 border border-kra-100 px-3 py-1.5 text-xs font-bold text-kra-600">
+            Due: 6 Months After Year-End
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- CIT Inputs -->
+          <div class="lg:col-span-6 rounded-2xl bg-white p-5 shadow-sm border border-slate-200 space-y-4">
+            <h2 class="text-sm font-extrabold text-slate-900">IT2C Computation Inputs</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label for="citEntity" class="block text-xs font-bold text-slate-600 mb-1">Entity Type &amp; Statutory Rate</label>
+                <select id="citEntity" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-900 focus:border-excel-600 outline-none">
+                  <option value="0.30" selected>Resident Company (30%)</option>
+                  <option value="0.375">Non-Resident Branch (37.5%)</option>
+                  <option value="0.00">EPZ Enterprise (First 10 Years: 0%)</option>
+                  <option value="0.25">EPZ Enterprise (Years 11&ndash;20: 25%)</option>
+                  <option value="0.25">Newly Listed Company (25%)</option>
+                </select>
+              </div>
+              <div>
+                <label for="citProfit" class="block text-xs font-bold text-slate-600 mb-1">Profit Before Tax (KES)</label>
+                <input id="citProfit" type="number" min="0" value="5000000" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:border-excel-600 outline-none" />
+              </div>
+              <div>
+                <label for="citAddbacks" class="block text-xs font-bold text-slate-600 mb-1">Add-backs (Depreciation, Fines)</label>
+                <input id="citAddbacks" type="number" min="0" value="650000" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:border-excel-600 outline-none" />
+              </div>
+              <div>
+                <label for="citAllowances" class="block text-xs font-bold text-slate-600 mb-1">Less: Capital Allowances</label>
+                <input id="citAllowances" type="number" min="0" value="400000" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:border-excel-600 outline-none" />
+              </div>
+              <div>
+                <label for="citCredits" class="block text-xs font-bold text-slate-600 mb-1">Less: WHT &amp; Instalment Credits</label>
+                <input id="citCredits" type="number" min="0" value="300000" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:border-excel-600 outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- CIT Outputs & Instalment Schedule -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 space-y-2.5 text-sm">
+              <div class="flex justify-between py-1">
+                <span class="text-slate-600">Adjusted Taxable Profit</span>
+                <span id="citTaxableOut" class="font-mono font-bold text-slate-900">KES 0.00</span>
+              </div>
+              <div class="flex justify-between py-1">
+                <span class="text-slate-600">Gross Corporate Tax Payable (<span id="citRateLabel">30%</span>)</span>
+                <span id="citGrossOut" class="font-mono font-bold text-slate-900">KES 0.00</span>
+              </div>
+              <div class="flex justify-between py-1">
+                <span class="text-slate-600">Less: WHT &amp; Advance Credits</span>
+                <span id="citCreditsOut" class="font-mono text-excel-700">- KES 0.00</span>
+              </div>
+              <div class="flex justify-between items-center pt-3 mt-1 border-t border-slate-200">
+                <span class="font-extrabold text-slate-900">Final Balance Due / (Refund)</span>
+                <span id="citBalanceOut" class="text-xl font-extrabold font-mono text-kra-600">KES 0.00</span>
+              </div>
+            </div>
+
+            <!-- Quarterly Instalment Tax Schedule -->
+            <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Quarterly Instalment Tax Schedule (25% Each)</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                  <div class="text-[10px] font-bold text-slate-500">1st (20th Mo 4)</div>
+                  <div id="instQ1" class="mt-1 font-mono text-xs font-extrabold text-slate-900">0.00</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                  <div class="text-[10px] font-bold text-slate-500">2nd (20th Mo 6)</div>
+                  <div id="instQ2" class="mt-1 font-mono text-xs font-extrabold text-slate-900">0.00</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                  <div class="text-[10px] font-bold text-slate-500">3rd (20th Mo 9)</div>
+                  <div id="instQ3" class="mt-1 font-mono text-xs font-extrabold text-slate-900">0.00</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                  <div class="text-[10px] font-bold text-slate-500">4th (20th Mo 12)</div>
+                  <div id="instQ4" class="mt-1 font-mono text-xs font-extrabold text-slate-900">0.00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Excel Formulas for CIT -->
+        <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900">Copyable Excel Formulas (Profit: B2, Add-backs: B3, Allowances: B4, Rate: B5, Credits: B6)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="rounded-xl bg-slate-900 p-3.5 text-slate-100 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-emerald-400">Taxable Profit</span>
+                <button type="button" data-formula="=MAX(0,B2+B3-B4)" class="copy-btn rounded-md bg-white/10 hover:bg-excel-600 px-2 py-0.5 text-[10px] font-bold text-white transition">Copy</button>
+              </div>
+              <code class="block font-mono text-slate-200">=MAX(0,B2+B3-B4)</code>
+            </div>
+            <div class="rounded-xl bg-slate-900 p-3.5 text-slate-100 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-emerald-400">Final Balance Due</span>
+                <button type="button" data-formula="=(MAX(0,B2+B3-B4)*B5)-B6" class="copy-btn rounded-md bg-white/10 hover:bg-excel-600 px-2 py-0.5 text-[10px] font-bold text-white transition">Copy</button>
+              </div>
+              <code class="block font-mono text-slate-200">=(MAX(0,B2+B3-B4)*B5)-B6</code>
+            </div>
+            <div class="rounded-xl bg-slate-900 p-3.5 text-slate-100 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-emerald-400">Each Instalment (25%)</span>
+                <button type="button" data-formula="=(MAX(0,B2+B3-B4)*B5)*0.25" class="copy-btn rounded-md bg-white/10 hover:bg-excel-600 px-2 py-0.5 text-[10px] font-bold text-white transition">Copy</button>
+              </div>
+              <code class="block font-mono text-slate-200">=(MAX(0,B2+B3-B4)*B5)*0.25</code>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- MODULE 3: OTHER KRA TAXES                             -->
+      <!-- ===================================================== -->
+      <section id="module-other" class="module-panel panel-anim hidden space-y-6">
+        <div>
+          <span class="inline-flex items-center rounded-full bg-excel-50 border border-excel-100 px-2.5 py-0.5 text-[11px] font-bold text-excel-700 uppercase tracking-wide">Module 3</span>
+          <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Other KRA Taxes &amp; Quick Calculators</h1>
+          <p class="text-sm text-slate-600 mt-1">Interactive calculators for VAT, TOT, MRI, WHT, Capital Gains Tax (CGT), Stamp Duty, and Digital Asset Tax (DAT).</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- VAT Card -->
+          <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-extrabold text-slate-900">Value Added Tax (VAT)</h2>
+                <span class="rounded-full bg-excel-50 px-2 py-0.5 text-[10px] font-bold text-excel-700">16% / 8% / 0%</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="vatAmount" type="number" min="0" value="10000" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold outline-none" />
+                <select id="vatRate" class="rounded-lg border border-slate-300 bg-slate-50 px-2 py-2 text-xs font-bold outline-none">
+                  <option value="0.16" selected>16% Standard</option>
+                  <option value="0.08">8% Fuel</option>
+                  <option value="0">0% Zero-Rated</option>
+                </select>
+              </div>
+              <select id="vatMode" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold outline-none">
+                <option value="excl">VAT Exclusive (Add VAT)</option>
+                <option value="incl">VAT Inclusive (Extract VAT)</option>
+              </select>
+              <div class="rounded-xl bg-slate-50 p-3 text-xs space-y-1">
+                <div class="flex justify-between"><span>Net Amount:</span><strong id="vatNetOut" class="font-mono">0.00</strong></div>
+                <div class="flex justify-between"><span>VAT Amount:</span><strong id="vatTaxOut" class="font-mono text-kra-600">0.00</strong></div>
+                <div class="flex justify-between border-t border-slate-200 pt-1"><span>Gross Total:</span><strong id="vatGrossOut" class="font-mono">0.00</strong></div>
+              </div>
+            </div>
+            <button type="button" data-formula="=A2-(A2/(1+0.16))" class="copy-btn w-full rounded-lg bg-slate-900 hover:bg-excel-600 py-2 text-[11px] font-bold text-white transition">Copy VAT Formula</button>
+          </div>
+
+          <!-- TOT Card -->
+          <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-extrabold text-slate-900">Turnover Tax (TOT)</h2>
+                <span class="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">1.5% Gross</span>
+              </div>
+              <p class="text-[11px] text-slate-500">For businesses earning KES 1M &ndash; 25M annually.</p>
+              <input id="totSales" type="number" min="0" value="250000" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold outline-none" />
+              <div class="rounded-xl bg-slate-50 p-3 flex justify-between items-center text-xs">
+                <span class="font-semibold text-slate-600">Monthly TOT Payable:</span>
+                <strong id="totOut" class="font-mono text-base text-kra-600">KES 3,750.00</strong>
+              </div>
+            </div>
+            <button type="button" data-formula="=B2*0.015" class="copy-btn w-full rounded-lg bg-slate-900 hover:bg-excel-600 py-2 text-[11px] font-bold text-white transition">Copy TOT Formula (=B2*0.015)</button>
+          </div>
+
+          <!-- MRI Card -->
+          <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-extrabold text-slate-900">Monthly Rental Income</h2>
+                <span class="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700">7.5% Final</span>
+              </div>
+              <p class="text-[11px] text-slate-500">Residential rent KES 288k &ndash; 15M/year.</p>
+              <input id="mriRent" type="number" min="0" value="180000" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold outline-none" />
+              <div class="rounded-xl bg-slate-50 p-3 flex justify-between items-center text-xs">
+                <span class="font-semibold text-slate-600">MRI Tax Payable:</span>
+                <strong id="mriOut" class="font-mono text-base text-kra-600">KES 13,500.00</strong>
+              </div>
+            </div>
+            <button type="button" data-formula="=B2*0.075" class="copy-btn w-full rounded-lg bg-slate-900 hover:bg-excel-600 py-2 text-[11px] font-bold text-white transition">Copy MRI Formula (=B2*0.075)</button>
+          </div>
+
+          <!-- WHT Card -->
+          <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-extrabold text-slate-900">Withholding Tax (WHT)</h2>
+                <span class="rounded-full bg-kra-50 px-2 py-0.5 text-[10px] font-bold text-kra-600">5 Working Days</span>
+              </div>
+              <input id="whtAmount" type="number" min="0" value="100000" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold outline-none" />
+              <select id="whtRate" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2 py-2 text-xs font-bold outline-none">
+                <option value="0.05">Consultancy / Mgmt (Res: 5%)</option>
+                <option value="0.20">Consultancy / Mgmt (Non-Res: 20%)</option>
+                <option value="0.10">Dividends (Resident: 10%)</option>
+                <option value="0.15">Dividends (Non-Res: 15%)</option>
+                <option value="0.15">Bank / Qualifying Interest (15%)</option>
+                <option value="0.10">Commercial Rent (10%)</option>
+                <option value="0.20">Betting &amp; Gaming Winnings (20%)</option>
+                <option value="0.02">Withholding VAT / WHV (2%)</option>
+              </select>
+              <div class="rounded-xl bg-slate-50 p-3 flex justify-between items-center text-xs">
+                <span class="font-semibold text-slate-600">WHT Deducted:</span>
+                <strong id="whtOut" class="font-mono text-base text-kra-600">KES 5,000.00</strong>
+              </div>
+            </div>
+            <button type="button" data-formula="=B2*0.05" class="copy-btn w-full rounded-lg bg-slate-900 hover:bg-excel-600 py-2 text-[11px] font-bold text-white transition">Copy WHT Formula (=B2*Rate)</button>
+          </div>
+
+          <!-- CGT Card -->
+          <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-extrabold text-slate-900">Capital Gains Tax (CGT)</h2>
+                <span class="rounded-full bg-purple-50 px-2 py-0.5 text-[10px] font-bold text-purple-700">15% Net Gain</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[10px] font-bold text-slate-500">Transfer Value</label>
+                  <input id="cgtSale" type="number" min="0" value="4500000" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-bold outline-none" />
+                </div>
+                <div>
+                  <label class="text-[10px] font-bold text-slate-500">Adjusted Cost</label>
+                  <input id="cgtCost" type="number" min="0" value="3000000" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-bold outline-none" />
+                </div>
+              </div>
+              <div class="rounded-xl bg-slate-50 p-3 flex justify-between items-center text-xs">
+                <span class="font-semibold text-slate-600">CGT Payable:</span>
+                <strong id="cgtOut" class="font-mono text-base text-kra-600">KES 225,000.00</strong>
+              </div>
+            </div>
+            <button type="button" data-formula="=MAX(0,B2-C2)*0.15" class="copy-btn w-full rounded-lg bg-slate-900 hover:bg-excel-600 py-2 text-[11px] font-bold text-white transition">Copy CGT Formula</button>
+          </div>
+
+          <!-- Stamp Duty & DAT Card -->
+          <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-extrabold text-slate-900">Stamp Duty &amp; DAT</h2>
+                <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">Transaction</span>
+              </div>
+              <input id="stampValue" type="number" min="0" value="2000000" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold outline-none" />
+              <select id="stampRate" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2 py-2 text-xs font-bold outline-none">
+                <option value="0.04">Stamp Duty: Urban Property (4%)</option>
+                <option value="0.02">Stamp Duty: Rural Property (2%)</option>
+                <option value="0.01">Stamp Duty: Unlisted Shares (1%)</option>
+                <option value="0.03">Digital Asset Tax (DAT: 3%)</option>
+              </select>
+              <div class="rounded-xl bg-slate-50 p-3 flex justify-between items-center text-xs">
+                <span class="font-semibold text-slate-600">Tax Payable:</span>
+                <strong id="stampOut" class="font-mono text-base text-kra-600">KES 80,000.00</strong>
+              </div>
+            </div>
+            <button type="button" data-formula="=B2*0.04" class="copy-btn w-full rounded-lg bg-slate-900 hover:bg-excel-600 py-2 text-[11px] font-bold text-white transition">Copy Formula (=B2*Rate)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- MODULE 4: ACCOUNTING RATIOS LAB                       -->
+      <!-- ===================================================== -->
+      <section id="module-ratios" class="module-panel panel-anim hidden space-y-6">
+        <div>
+          <span class="inline-flex items-center rounded-full bg-excel-50 border border-excel-100 px-2.5 py-0.5 text-[11px] font-bold text-excel-700 uppercase tracking-wide">Module 4</span>
+          <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Accounting Ratios Lab</h1>
+          <p class="text-sm text-slate-600 mt-1">Enter balance sheet &amp; income statement figures to compute liquidity, profitability, and leverage ratios.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div>
+            <label for="rCurrentAssets" class="block text-[11px] font-bold text-slate-600 mb-1">Current Assets</label>
+            <input id="rCurrentAssets" type="number" min="0" value="1800000" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold outline-none" />
+          </div>
+          <div>
+            <label for="rInventory" class="block text-[11px] font-bold text-slate-600 mb-1">Inventory</label>
+            <input id="rInventory" type="number" min="0" value="450000" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold outline-none" />
+          </div>
+          <div>
+            <label for="rCurrentLiab" class="block text-[11px] font-bold text-slate-600 mb-1">Current Liabilities</label>
+            <input id="rCurrentLiab" type="number" min="0" value="900000" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold outline-none" />
+          </div>
+          <div>
+            <label for="rRevenue" class="block text-[11px] font-bold text-slate-600 mb-1">Revenue</label>
+            <input id="rRevenue" type="number" min="0" value="5000000" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold outline-none" />
+          </div>
+          <div>
+            <label for="rCogs" class="block text-[11px] font-bold text-slate-600 mb-1">Cost of Goods Sold</label>
+            <input id="rCogs" type="number" min="0" value="3000000" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold outline-none" />
+          </div>
+          <div>
+            <label for="rNetIncome" class="block text-[11px] font-bold text-slate-600 mb-1">Net Income</label>
+            <input id="rNetIncome" type="number" min="0" value="850000" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold outline-none" />
+          </div>
+          <div>
+            <label for="rEquity" class="block text-[11px] font-bold text-slate-600 mb-1">Total Equity</label>
+            <input id="rEquity" type="number" min="0" value="2500000" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold outline-none" />
+          </div>
+          <div>
+            <label for="rDebt" class="block text-[11px] font-bold text-slate-600 mb-1">Total Debt</label>
+            <input id="rDebt" type="number" min="0" value="1250000" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold outline-none" />
+          </div>
+        </div>
+
+        <!-- 6 Ratio Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-slate-500 uppercase">Current Ratio</span>
+              <button type="button" data-formula="=IFERROR(B2/D2,0)" class="copy-btn rounded bg-slate-100 hover:bg-excel-600 hover:text-white px-2 py-0.5 text-[10px] font-bold transition">Copy</button>
+            </div>
+            <div id="ratioCurrent" class="text-3xl font-extrabold text-excel-700">2.00x</div>
+            <code class="block text-[11px] font-mono text-slate-500">=CurrentAssets / CurrentLiab</code>
+          </div>
+          <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-slate-500 uppercase">Quick Ratio</span>
+              <button type="button" data-formula="=IFERROR((B2-C2)/D2,0)" class="copy-btn rounded bg-slate-100 hover:bg-excel-600 hover:text-white px-2 py-0.5 text-[10px] font-bold transition">Copy</button>
+            </div>
+            <div id="ratioQuick" class="text-3xl font-extrabold text-excel-700">1.50x</div>
+            <code class="block text-[11px] font-mono text-slate-500">=(CurrentAssets - Inv) / CurrentLiab</code>
+          </div>
+          <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-slate-500 uppercase">Gross Margin %</span>
+              <button type="button" data-formula="=IFERROR((E2-F2)/E2,0)" class="copy-btn rounded bg-slate-100 hover:bg-excel-600 hover:text-white px-2 py-0.5 text-[10px] font-bold transition">Copy</button>
+            </div>
+            <div id="ratioGross" class="text-3xl font-extrabold text-blue-700">40.0%</div>
+            <code class="block text-[11px] font-mono text-slate-500">=(Revenue - COGS) / Revenue</code>
+          </div>
+          <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-slate-500 uppercase">Net Margin %</span>
+              <button type="button" data-formula="=IFERROR(G2/E2,0)" class="copy-btn rounded bg-slate-100 hover:bg-excel-600 hover:text-white px-2 py-0.5 text-[10px] font-bold transition">Copy</button>
+            </div>
+            <div id="ratioNet" class="text-3xl font-extrabold text-blue-700">17.0%</div>
+            <code class="block text-[11px] font-mono text-slate-500">=NetIncome / Revenue</code>
+          </div>
+          <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-slate-500 uppercase">Debt-to-Equity</span>
+              <button type="button" data-formula="=IFERROR(I2/H2,0)" class="copy-btn rounded bg-slate-100 hover:bg-excel-600 hover:text-white px-2 py-0.5 text-[10px] font-bold transition">Copy</button>
+            </div>
+            <div id="ratioDte" class="text-3xl font-extrabold text-slate-900">0.50x</div>
+            <code class="block text-[11px] font-mono text-slate-500">=TotalDebt / TotalEquity</code>
+          </div>
+          <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-200 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-slate-500 uppercase">Return on Equity (ROE)</span>
+              <button type="button" data-formula="=IFERROR(G2/H2,0)" class="copy-btn rounded bg-slate-100 hover:bg-excel-600 hover:text-white px-2 py-0.5 text-[10px] font-bold transition">Copy</button>
+            </div>
+            <div id="ratioRoe" class="text-3xl font-extrabold text-excel-700">34.0%</div>
+            <code class="block text-[11px] font-mono text-slate-500">=NetIncome / TotalEquity</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- MODULE 5: KRA DEADLINES                               -->
+      <!-- ===================================================== -->
+      <section id="module-deadlines" class="module-panel panel-anim hidden space-y-6">
+        <div>
+          <span class="inline-flex items-center rounded-full bg-excel-50 border border-excel-100 px-2.5 py-0.5 text-[11px] font-bold text-excel-700 uppercase tracking-wide">Module 5</span>
+          <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">KRA Compliance Deadlines (2026)</h1>
+          <p class="text-sm text-slate-600 mt-1">Search and filter statutory filing and payment due dates to avoid penalties and interest.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="deadlineSearch" type="text" placeholder="Search tax (e.g. PAYE, VAT, WHT, April)..."
+            class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm outline-none focus:border-excel-600" />
+          <select id="deadlineFilter" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold outline-none focus:border-excel-600">
+            <option value="all">All Frequencies</option>
+            <option value="Monthly">Monthly</option>
+            <option value="Quarterly">Quarterly</option>
+            <option value="Annual">Annual</option>
+            <option value="Transactional">Transactional</option>
+          </select>
+        </div>
+
+        <div class="rounded-2xl bg-white shadow-sm border border-slate-200 overflow-x-auto">
+          <table class="w-full text-left text-sm min-w-[600px]">
+            <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3.5">Tax / Deduction</th>
+                <th class="px-5 py-3.5">Frequency</th>
+                <th class="px-5 py-3.5">Due Date</th>
+                <th class="px-5 py-3.5">Notes</th>
+              </tr>
+            </thead>
+            <tbody id="deadlinesTbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- MODULE 6: QUICK QUIZ                                  -->
+      <!-- ===================================================== -->
+      <section id="module-quiz" class="module-panel panel-anim hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center rounded-full bg-excel-50 border border-excel-100 px-2.5 py-0.5 text-[11px] font-bold text-excel-700 uppercase tracking-wide">Module 6</span>
+            <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Quick Quiz: KRA &amp; Excel Mastery</h1>
+            <p class="text-sm text-slate-600 mt-1">Test your knowledge of 2026 KRA tax rates, deadlines, and Excel formulas.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="rounded-xl bg-white border border-slate-200 px-4 py-2 text-sm font-extrabold text-slate-900 shadow-xs">
+              Score: <span id="quizScore" class="text-excel-600">0</span> / 6
+            </div>
+            <button id="resetQuizBtn" type="button" class="rounded-xl bg-slate-900 hover:bg-excel-600 px-4 py-2 text-xs font-bold text-white transition">
+              Reset Quiz
+            </button>
+          </div>
+        </div>
+
+        <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- MODULE 7: iTAX PORTAL GUIDE                           -->
+      <!-- ===================================================== -->
+      <section id="module-itax" class="module-panel panel-anim hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <div>
+            <span class="inline-flex items-center rounded-full bg-kra-50 border border-kra-100 px-2.5 py-0.5 text-[11px] font-bold text-kra-600 uppercase tracking-wide">Module 7</span>
+            <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">KRA iTax Portal Interactive Guide</h1>
+            <p class="text-sm text-slate-600 mt-1">Click any menu tab on the authentic iTax bar below to get step-by-step guidance, sub-menus, required documents, and pro tips.</p>
+          </div>
+          <span class="inline-flex self-start sm:self-auto items-center rounded-xl bg-excel-50 border border-excel-100 px-3 py-1.5 text-xs font-bold text-excel-700">
+            14 Portal Tabs Covered
+          </span>
+        </div>
+
+        <!-- Search / Quick Filter for iTax Tabs -->
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+          <div class="relative flex-1">
+            <input id="itaxSearch" type="text" placeholder="Search iTax menu or task (e.g. TCC, Objection, PRN, Refund, eTIMS, WHIT)..."
+              class="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-4 py-2.5 text-sm outline-none focus:border-kra-600 focus:ring-2 focus:ring-kra-600/15 transition" />
+            <svg class="absolute left-3.5 top-3 h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <div id="itaxSearchCount" class="hidden sm:inline-flex items-center rounded-xl bg-white border border-slate-200 px-3.5 py-2.5 text-xs font-bold text-slate-600">
+            Showing 14 / 14 tabs
+          </div>
+        </div>
+
+        <!-- Authentic Two-Row KRA iTax Menu Bar Replica -->
+        <div class="rounded-2xl overflow-visible shadow-md border border-[#990000]">
+          <!-- Row 1: Stretch full width with zero empty space on the right -->
+          <div id="itaxRow1" class="flex flex-wrap lg:flex-nowrap w-full bg-[#DC0000] border-b border-white/25 rounded-t-2xl">
+            <div class="itax-menu-item relative flex-1 min-w-fit" data-itax-parent="home">
+              <button type="button" class="itax-tab w-full justify-center whitespace-nowrap flex items-center gap-1 px-2.5 sm:px-3 py-2.5 text-xs font-bold text-white border-r border-white/25 hover:bg-[#990000] transition cursor-pointer">
+                <span>Home</span>
+                <svg class="h-3 w-3 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="itax-dropdown hidden absolute left-0 top-full z-40 mt-0.5 w-64 max-w-[85vw] rounded-xl bg-white shadow-xl border border-slate-200 overflow-hidden"></div>
+            </div>
+
+            <div class="itax-menu-item relative flex-1 min-w-fit" data-itax-parent="tims">
+              <button type="button" class="itax-tab w-full justify-center whitespace-nowrap flex items-center gap-1 px-2.5 sm:px-3 py-2.5 text-xs font-bold text-white border-r border-white/25 hover:bg-[#990000] transition cursor-pointer">
+                <span>TIMS</span>
+                <svg class="h-3 w-3 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="itax-dropdown hidden absolute left-0 top-full z-40 mt-0.5 w-64 max-w-[85vw] rounded-xl bg-white shadow-xl border border-slate-200 overflow-hidden"></div>
+            </div>
+
+            <div class="itax-menu-item relative flex-1 min-w-fit" data-itax-parent="registration">
+              <button type="button" class="itax-tab w-full justify-center whitespace-nowrap flex items-center gap-1 px-2.5 sm:px-3 py-2.5 text-xs font-bold text-white border-r border-white/25 hover:bg-[#990000] transition cursor-pointer">
+                <span>Registration</span>
+                <svg class="h-3 w-3 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="itax-dropdown hidden absolute left-0 top-full z-40 mt-0.5 w-64 max-w-[85vw] rounded-xl bg-white shadow-xl border border-slate-200 overflow-hidden"></div>
+            </div>
+
+            <div class="itax-menu-item relative flex-1 min-w-fit" data-itax-parent="returns">
+              <button type="button" class="itax-tab w-full justify-center whitespace-nowrap flex items-center gap-1 px-2.5 sm:px-3 py-2.5 text-xs font-bold text-white border-r border-white/25 hover:bg-[#990000] transition cursor-pointer">
+                <span>Returns</span>
+                <svg class="h-3 w-3 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="itax-dropdown hidden absolute left-0 top-full z-40 mt-0.5 w-64 max-w-[85vw] rounded-xl bg-white shadow-xl border border-slate-200 overflow-hidden"></div>
+            </div>
+
+            <div class="itax-menu-item relative flex-1 min-w-fit" data-itax-parent="debt">
+              <button type="button" class="itax-tab w-full justify-center whitespace-nowrap flex items-center gap-1 px-2.5 sm:px-3 py-2.5 text-xs font-bold text-white border-r border-white/25 hover:bg-[#990000] transition cursor-pointer">
+                <span>Debt and Enforcement</span>
+                <svg class="h-3 w-3 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="itax-dropdown hidden absolute left-0 top-full z-40 mt-0.5 w-64 max-w-[85vw] rounded-xl bg-white shadow-xl border border-slate-200 overflow-hidden"></div>
+            </div>
+
+            <div class="itax-menu-item relative flex-1 min-w-fit" data-itax-parent="payments">
+              <button type="button" class="itax-tab w-full justify-center whitespace-nowrap flex items-center gap-1 px-2.5 sm:px-3 py-2.5 text-xs font-bold text-white border-r border-white/25 hover:bg-[#990000] transition cursor-pointer">
+                <span>Payments</span>
+                <svg class="h-3 w-3 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="itax-dropdown hidden absolute left-0 top-full z-40 mt-0.5 w-64 max-w-[85vw] rounded-xl bg-white shadow-xl border border-slate-200 overflow-hidden"></div>
+            </div>
+
+            <div class="itax-menu-item relative flex-1 min-w-fit" data-itax-parent="disputes">
+              <button type="button" class="itax-tab w-full justify-center whitespace-nowrap flex items-center gap-1 px-2.5 sm:px-3 py-2.5 text-xs font-bold text-white border-r border-white/25 hover:bg-[#990000] transition cursor-pointer">
+                <span>Assessment Disputes</span>
+                <svg class="h-3 w-3 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="itax-dropdown hidden absolute left-0 top-full z-40 mt-0.5 w-64 max-w-[85vw] rounded-xl bg-white shadow-xl border border-slate-200 overflow-hidden"></div>
+            </div>
+
+            <div class="itax-menu-item relative flex-1 min-w-fit" data-itax-parent="refund">
+              <button type="button" class="itax-tab w-full justify-center whitespace-nowrap flex items-center gap-1 px-2.5 sm:px-3 py-2.5 text-xs font-bold text-white border-r border-white/25 hover:bg-[#990000] transition cursor-pointer">
+                <span>Refund</span>
+                <svg class="h-3 w-3 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="itax-dropdown hidden absolute right-0 sm:left-0 top-full z-40 mt-0.5 w-64 max-w-[85vw] rounded-xl bg-white shadow-xl border border-slate-200 overflow-hidden"></div>
+            </div>
+
+            <div class="itax-menu-item relative flex-1 min-w-fit" data-itax-parent="certificates">
+              <button type="button" class="itax-tab w-full justify-center whitespace-nowrap flex items-center gap-1 px-2.5 sm:px-3 py-2.5 text-xs font-bold text-white hover:bg-[#990000] transition cursor-pointer rounded-tr-2xl">
+                <span>Certificates</span>
+                <svg class="h-3 w-3 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="itax-dropdown hidden absolute right-0 top-full z-40 mt-0.5 w-64 max-w-[85vw] rounded-xl bg-white shadow-xl border border-slate-200 overflow-hidden"></div>
+            </div>
+          </div>
+
+          <!-- Row 2: Stretch full width with zero empty space on the right -->
+          <div id="itaxRow2" class="flex flex-wrap lg:flex-nowrap w-full bg-[#C8102E] rounded-b-2xl">
+            <div class="itax-menu-item relative flex-1 min-w-fit" data-itax-parent="links">
+              <button type="button" class="itax-tab w-full justify-center whitespace-nowrap flex items-center gap-1.5 px-3 py-2.5 text-xs sm:text-[13px] font-bold text-white border-r border-white/25 hover:bg-[#990000] transition cursor-pointer rounded-bl-2xl">
+                <span>Useful Links</span>
+                <svg class="h-3 w-3 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="itax-dropdown hidden absolute left-0 top-full z-40 mt-0.5 w-64 max-w-[85vw] rounded-xl bg-white shadow-xl border border-slate-200 overflow-hidden"></div>
+            </div>
+
+            <div class="itax-menu-item relative flex-1 min-w-fit" data-itax-parent="ecomm">
+              <button type="button" class="itax-tab w-full justify-center whitespace-nowrap flex items-center gap-1.5 px-3 py-2.5 text-xs sm:text-[13px] font-bold text-white border-r border-white/25 hover:bg-[#990000] transition cursor-pointer">
+                <span>e-Communication</span>
+                <svg class="h-3 w-3 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="itax-dropdown hidden absolute left-0 top-full z-40 mt-0.5 w-64 max-w-[85vw] rounded-xl bg-white shadow-xl border border-slate-200 overflow-hidden"></div>
+            </div>
+
+            <div class="itax-menu-item relative flex-1 min-w-fit" data-itax-parent="ledger">
+              <button type="button" class="itax-tab w-full justify-center whitespace-nowrap flex items-center gap-1.5 px-3 py-2.5 text-xs sm:text-[13px] font-bold text-white border-r border-white/25 hover:bg-[#990000] transition cursor-pointer">
+                <span>My Ledger</span>
+                <svg class="h-3 w-3 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="itax-dropdown hidden absolute left-0 top-full z-40 mt-0.5 w-64 max-w-[85vw] rounded-xl bg-white shadow-xl border border-slate-200 overflow-hidden"></div>
+            </div>
+
+            <div class="itax-menu-item relative flex-1 min-w-fit" data-itax-parent="whit">
+              <button type="button" class="itax-tab w-full justify-center whitespace-nowrap flex items-center gap-1.5 px-3 py-2.5 text-xs sm:text-[13px] font-bold text-white border-r border-white/25 hover:bg-[#990000] transition cursor-pointer">
+                <span>Declaration of Manual WHIT credits</span>
+                <svg class="h-3 w-3 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="itax-dropdown hidden absolute left-0 top-full z-40 mt-0.5 w-64 max-w-[85vw] rounded-xl bg-white shadow-xl border border-slate-200 overflow-hidden"></div>
+            </div>
+
+            <div class="itax-menu-item relative flex-1 min-w-fit" data-itax-parent="logout">
+              <button type="button" class="itax-tab w-full justify-center whitespace-nowrap flex items-center gap-1.5 px-3 py-2.5 text-xs sm:text-[13px] font-bold text-white hover:bg-[#990000] transition cursor-pointer rounded-br-2xl">
+                <span>Logout</span>
+                <svg class="h-3 w-3 shrink-0 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="itax-dropdown hidden absolute right-0 top-full z-40 mt-0.5 w-64 max-w-[85vw] rounded-xl bg-white shadow-xl border border-slate-200 overflow-hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Guidance Panel -->
+        <div id="itaxGuidancePanel" class="panel-anim rounded-2xl bg-white shadow-sm border border-slate-200 overflow-hidden">
+          <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                <span id="itaxParentCrumb" class="text-kra-600">Home</span>
+                <span>&rsaquo;</span>
+                <span id="itaxSubCrumb">Taxpayer Dashboard &amp; Overview</span>
+              </div>
+              <h2 id="itaxTitle" class="mt-1 text-xl font-extrabold text-slate-900">Taxpayer Dashboard &amp; Overview</h2>
+            </div>
+            <span id="itaxRowTag" class="inline-flex self-start sm:self-auto items-center rounded-full bg-kra-50 border border-kra-100 px-3 py-1 text-[11px] font-bold text-kra-700">
+              Row 1 &bull; Home
+            </span>
+          </div>
+
+          <div class="p-6 space-y-5">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Overview</h3>
+              <p id="itaxOverview" class="text-sm leading-relaxed text-slate-700"></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-excel-700">Step-by-Step Practical Guidance</h3>
+                <ol id="itaxSteps" class="list-decimal list-inside space-y-1.5 text-sm text-slate-700"></ol>
+              </div>
+
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">What You Need / Prerequisites</h3>
+                <ul id="itaxDocs" class="list-disc list-inside space-y-1.5 text-sm text-slate-700"></ul>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 flex items-start gap-3">
+              <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-200 text-amber-800 text-xs font-extrabold">!</span>
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Compliance Tip &amp; Reminder</div>
+                <p id="itaxTip" class="mt-0.5 text-sm text-amber-900"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    
+      <section id="module-loan" class="module-panel panel-anim hidden lg lg-panel">
+    <h2 class="page-head">Loan calculator and repayment schedule</h2>
+    <p class="page-head-sub">Compare reducing-balance and flat-rate interest, then read the amortisation table month by month.</p>
+    <div class="card">
+      <h3>How the two methods differ</h3>
+      <p><strong>Reducing balance:</strong> interest each month is charged on what you still owe, so interest falls as you repay. The instalment is
+      <code class="f">=PMT(rate/12, months, -principal)</code>.</p>
+      <p><strong>Flat rate:</strong> interest is charged on the original amount for the whole term: <code class="f">=principal*rate*months/12</code>.
+      The total is split evenly over the months, which makes the real cost higher than the quoted rate suggests.</p>
+    </div>
+    <div class="demo" id="loanDemo"></div>
+</section>
+
+      <section id="module-journal" class="module-panel panel-anim hidden lg lg-panel">
+    <h2 class="page-head">Journal entry form</h2>
+    <p class="page-head-sub">Record a double entry, check that it balances, post it, and watch the trial balance build itself.</p>
+    <div class="card">
+      <h3>The rule</h3>
+      <p>Every entry has at least one debit and one credit line, and <strong>total debits must equal total credits</strong>.
+      Assets and expenses increase with a debit; liabilities, equity and income increase with a credit.
+      Entries you post are saved on this device.</p>
+    </div>
+    <div class="demo" id="journalDemo"></div>
+    <div class="card"><h3>Journal</h3><div id="journalBook"></div></div>
+    <div class="card"><h3>Trial balance from posted entries</h3><div id="journalTB"></div></div>
+</section>
+
+      <section id="module-schedule" class="module-panel panel-anim hidden lg lg-panel">
     <h2 class="page-head">Eight-week study path</h2>
     <p class="page-head-sub">Self-paced. Tick items off as you go — your progress is saved on this device.</p>
 
@@ -102,8 +1234,22 @@
     <div id="weekList"></div>
   </section>
 
-  <!-- ============ MODULES ============ -->
-  <section class="pane" id="modules">
+      <section id="module-progress" class="module-panel panel-anim hidden lg lg-panel">
+    <h2 class="page-head">My progress and notes</h2>
+    <p class="page-head-sub">Every study module has a notes box at the bottom. Set its status as you learn; everything is collected here.</p>
+    <div class="progress-strip">
+      <span id="notesLabel">0 / 0 modules completed</span>
+      <div class="progress-track"><div class="progress-fill" id="notesFill"></div></div>
+    </div>
+    <div class="card">
+      <div style="overflow-x:auto;"><table class="led" id="progressTable"></table></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button class="btn primary" type="button" id="notesDownload">Download all my notes (.txt)</button>
+      </div>
+    </div>
+</section>
+
+      <section id="module-bookkeeping" class="module-panel panel-anim hidden lg lg-panel">
     <h2 class="page-head">Bookkeeping fundamentals</h2>
     <p class="page-head-sub">Six modules, in the order the money actually moves through the books.</p>
 
@@ -191,8 +1337,7 @@ Date    Details      Amount | Date   Details    Amount
     </div>
   </section>
 
-  <!-- ============ SYSTEMS ============ -->
-  <section class="pane" id="systems">
+      <section id="module-systems" class="module-panel panel-anim hidden lg lg-panel">
     <h2 class="page-head">Kenya-specific systems</h2>
     <p class="page-head-sub">The statutory infrastructure every entry eventually has to pass through.</p>
 
@@ -228,62 +1373,7 @@ Date    Details      Amount | Date   Details    Amount
     </div>
   </section>
 
-  <!-- ============ TAXES ============ -->
-  <section class="pane" id="taxes">
-    <h2 class="page-head">Taxes filed via KRA iTax</h2>
-    <p class="page-head-sub">Rates and thresholds move with each Finance Act — confirm the current year's figures on the KRA website before filing. Formulas below assume the taxable base sits in cell B2; adapt the cell reference to your own sheet.</p>
-    <div style="overflow-x:auto;">
-    <table class="led">
-      <tr><th>Tax</th><th>What it is</th><th>Typical frequency</th><th>Excel formula (example)</th></tr>
-      <tr><td>PAYE</td><td>Tax on employee salaries</td><td class="freq">Monthly, by the 9th</td><td class="num" style="text-align:left;">=SUMPRODUCT((B2-{0;24000;32333})*(B2&gt;{0;24000;32333})*{0.10;0.15;0.05})-2400</td></tr>
-      <tr><td>VAT</td><td>16% standard rate on taxable goods/services</td><td class="freq">Monthly, by the 20th</td><td class="num" style="text-align:left;">=B2*16%</td></tr>
-      <tr><td>Corporation Tax</td><td>Tax on company profits — 30% resident, varies non-resident</td><td class="freq">Installments + annual return</td><td class="num" style="text-align:left;">=B2*30%</td></tr>
-      <tr><td>Withholding Tax (WHT)</td><td>Withheld on rent, professional fees, dividends, etc.</td><td class="freq">Monthly</td><td class="num" style="text-align:left;">=B2*C2 &nbsp;<span style="font-family:var(--font);font-style:italic;">(C2 = rate for that payment type)</span></td></tr>
-      <tr><td>Turnover Tax (TOT)</td><td>Small businesses below the VAT threshold</td><td class="freq">Monthly</td><td class="num" style="text-align:left;">=B2*3%</td></tr>
-      <tr><td>Excise Duty</td><td>Specific goods/services — airtime, alcohol</td><td class="freq">Monthly</td><td class="num" style="text-align:left;">=B2*C2 &nbsp;<span style="font-family:var(--font);font-style:italic;">(C2 = duty rate for that item)</span></td></tr>
-      <tr><td>NSSF</td><td>Pension contribution, Tier I &amp; II</td><td class="freq">Monthly, by the 9th</td><td class="num" style="text-align:left;">=MIN(B2*6%,4320)</td></tr>
-      <tr><td>SHIF</td><td>Social Health Insurance Fund (replaced NHIF)</td><td class="freq">Monthly</td><td class="num" style="text-align:left;">=MAX(B2*2.75%,300)</td></tr>
-      <tr><td>Affordable Housing Levy</td><td>1.5% employer + 1.5% employee</td><td class="freq">Monthly</td><td class="num" style="text-align:left;">=B2*1.5%</td></tr>
-      <tr><td>NITA Levy</td><td>Industrial training levy — KES 50/employee/month</td><td class="freq">Annual</td><td class="num" style="text-align:left;">=50*B2 &nbsp;<span style="font-family:var(--font);font-style:italic;">(B2 = employee count)</span></td></tr>
-    </table>
-    </div>
-    <p style="font-size:12px; color:var(--ink-soft); margin-top:12px;">These are worked patterns, not the current statutory bands and rates — cross-check every figure (PAYE bands, relief, NSSF cap, SHIF minimum) against the KRA/NSSF/SHIF website for the year you're filing before it goes on iTax.</p>
-  </section>
-
-  <!-- ============ PAYROLL ============ -->
-  <section class="pane" id="payroll">
-    <h2 class="page-head">Payroll, step by step</h2>
-    <p class="page-head-sub">Personal relief currently stands at KES 2,400/month, plus any allowable reliefs — insurance, mortgage interest, pension. Tap a step for how it's actually done.</p>
-
-    <div id="payrollSteps"></div>
-
-    <h3 class="section-subhead">Worked example — try your own gross pay</h3>
-    <div class="card">
-      <p style="font-size:12.5px; color:var(--ink-soft); margin-bottom:14px;">Illustrative only — built with the example rates and bands used elsewhere on this site. Always run current-year KRA/NSSF/SHIF figures before using any of this on a real payslip. Formulas assume gross pay sits in cell B2, one row per employee.</p>
-
-      <div class="calc-input-row">
-        <label for="grossPayInput">Gross pay (KES)</label>
-        <input type="number" id="grossPayInput" value="80000" min="0" step="1000">
-      </div>
-
-      <div style="overflow-x:auto;">
-      <table class="led">
-        <tr><th>Line</th><th class="num">Amount (KES)</th><th>Excel formula</th></tr>
-        <tr><td>Gross pay</td><td class="num" id="out-gross">80,000</td><td class="num" style="text-align:left;">B2 (input)</td></tr>
-        <tr><td>Less: NSSF — 6%, capped at 4,320</td><td class="num" id="out-nssf">(4,320)</td><td class="num" style="text-align:left;">=MIN(B2*6%,4320)</td></tr>
-        <tr><td>Taxable pay</td><td class="num" id="out-taxable">75,680</td><td class="num" style="text-align:left;">=B2-B3</td></tr>
-        <tr><td>Less: PAYE — banded, after KES 2,400 relief</td><td class="num" id="out-paye">(15,087)</td><td class="num" style="text-align:left;">=SUMPRODUCT((B4-{0;24000;32333})*(B4&gt;{0;24000;32333})*{0.10;0.15;0.05})-2400</td></tr>
-        <tr><td>Less: SHIF — 2.75%</td><td class="num" id="out-shif">(2,200)</td><td class="num" style="text-align:left;">=MAX(B2*2.75%,300)</td></tr>
-        <tr><td>Less: Housing Levy — employee 1.5%</td><td class="num" id="out-ahl">(1,200)</td><td class="num" style="text-align:left;">=B2*1.5%</td></tr>
-        <tr class="total"><td>Net pay</td><td class="num" id="out-net">57,193</td><td class="num" style="text-align:left;">=B2-B3-B5-B6-B7</td></tr>
-      </table>
-      </div>
-      <p style="margin-top:12px;">The employer separately remits a matching 1.5% Housing Levy and the NSSF employer contribution — those never touch the employee's net pay but still get journaled and paid over.</p>
-    </div>
-  </section>
-
-  <!-- ============ EXCEL (30 formulas) ============ -->
-  <section class="pane" id="excel">
+      <section id="module-formulas" class="module-panel panel-anim hidden lg lg-panel">
     <h2 class="page-head">30 Excel formulas every accountant uses</h2>
     <p class="page-head-sub">Grouped by what they're for. Learn one group per sitting, not all thirty at once. Once these feel automatic, continue in <strong>08 / Analyst Path</strong>.</p>
 
@@ -360,50 +1450,201 @@ Date    Details      Amount | Date   Details    Amount
     </div>
 
     <div class="card">
-      <p><strong>Beyond single formulas:</strong> once these feel automatic, move on to Pivot Tables (summarize a whole transaction log by account, month, or customer in a few clicks) — the job description's other named Excel skill alongside VLOOKUP/XLOOKUP. The <strong>08 / Analyst Path</strong>, <strong>09 / Excel Projects</strong> and <strong>10 / Advanced Excel</strong> tabs take it from here.</p>
+      <p><strong>Beyond single formulas:</strong> once these feel automatic, move on to Pivot Tables (summarize a whole transaction log by account, month, or customer in a few clicks) — the job description's other named Excel skill alongside VLOOKUP/XLOOKUP. The <strong>08 / Analyst Path</strong>, <strong>09 / Excel Projects</strong> and <strong>Advanced Excel</strong> modules take it from here.</p>
     </div>
   </section>
 
-  <!-- ============ ANALYST PATH ============ -->
-  <section class="pane" id="analyst">
-    <h2 class="page-head">Data analyst path — Microsoft Excel and beyond</h2>
-    <p class="page-head-sub">Five phases, about twelve weeks at one hour a day. Tick items off as you go — progress saves on this device, separately from the accountant path above.</p>
+      <section id="module-advanced" class="module-panel panel-anim hidden lg lg-panel">
+    <h2 class="page-head">Advanced Excel for analysts and finance</h2>
+    <p class="page-head-sub">The techniques that separate a spreadsheet user from an analyst. Some functions below need Microsoft 365 or Excel 2021 or later; they are marked.</p>
 
     <div class="card">
-      <h3>The five phases at a glance</h3>
+      <h3>Dynamic array functions (Microsoft 365 / Excel 2021+)</h3>
+      <p>These return many results at once and "spill" into neighbouring cells. Refer to a spilled result with the # sign, for example <code class="f">=SUM(E2#)</code>.</p>
       <div style="overflow-x:auto;">
       <table class="led">
-        <tr><th>Phase</th><th>Weeks</th><th>What you can do at the end</th></tr>
-        <tr><td><span class="phase-chip">1</span> Core functions</td><td>1–2</td><td>Clean, total, count, look up and flag anything in a list using formulas.</td></tr>
-        <tr><td><span class="phase-chip">2</span> Analysis &amp; reporting</td><td>3–5</td><td>Turn raw data into Tables, PivotTables, slicers and charts; clean it with Power Query.</td></tr>
-        <tr><td><span class="phase-chip">3</span> Projects</td><td>6–9</td><td>Ship seven working tools — calculator, scoring boards, clock, forms, loan system, database.</td></tr>
-        <tr><td><span class="phase-chip">4</span> Financial analysis</td><td>10–11</td><td>Build statements, ratios, budget-vs-actual, cash forecasts and valuation models.</td></tr>
-        <tr><td><span class="phase-chip">5</span> Beyond Excel</td><td>12+</td><td>Power Pivot/DAX, Power BI, SQL and Python basics; a portfolio; teaching others.</td></tr>
+        <tr><th>Function</th><th>Syntax</th><th>Where you'd use it</th></tr>
+        <tr><td>FILTER</td><td class="left"><code class="f">=FILTER(tblSales, tblSales[Branch]="Nairobi", "None")</code></td><td>All rows for one branch, customer or month.</td></tr>
+        <tr><td>SORT / SORTBY</td><td class="left"><code class="f">=SORTBY(tblSales, tblSales[Amount], -1)</code></td><td>Largest sales first, without touching the source.</td></tr>
+        <tr><td>UNIQUE</td><td class="left"><code class="f">=UNIQUE(tblSales[Customer])</code></td><td>A list of distinct customers or suppliers.</td></tr>
+        <tr><td>SEQUENCE</td><td class="left"><code class="f">=SEQUENCE(12)</code></td><td>Month numbers or schedule row numbers with no typing.</td></tr>
+        <tr><td>XMATCH</td><td class="left"><code class="f">=XMATCH(value, range, 0)</code></td><td>Modern MATCH with reverse search and wildcards.</td></tr>
+        <tr><td>TAKE / DROP</td><td class="left"><code class="f">=TAKE(SORTBY(tblSales, tblSales[Amount], -1), 5)</code></td><td>Top-5 lists; skip header or footer rows.</td></tr>
+        <tr><td>VSTACK / HSTACK</td><td class="left"><code class="f">=VSTACK(Nairobi!A2:D50, Mombasa!A2:D50)</code></td><td>Combine branch sheets into one list.</td></tr>
+        <tr><td>TEXTSPLIT / TEXTBEFORE</td><td class="left"><code class="f">=TEXTSPLIT(A2, " ")</code></td><td>Split full names or narrations into columns.</td></tr>
+        <tr><td>GROUPBY / PIVOTBY</td><td class="left"><code class="f">=GROUPBY(tblSales[Branch], tblSales[Amount], SUM)</code></td><td>Formula-driven summaries; available only in recent Microsoft 365 builds.</td></tr>
       </table>
       </div>
     </div>
 
-    <div class="progress-strip">
-      <span id="analystLabel">0 / 0 complete</span>
-      <div class="progress-track"><div class="progress-fill" id="analystFill"></div></div>
+    <div class="card">
+      <h3>LET and LAMBDA — readable, reusable formulas</h3>
+      <p>LET gives names to intermediate results so long formulas become readable. LAMBDA turns a formula into your own function.</p>
+      <div class="code-label">PAYE-style calculation using LET (example bands)</div>
+<pre class="code">=LET(
+    gross,   B2,
+    nssf,    MIN(gross*6%, 4320),
+    taxable, gross - nssf,
+    paye,    SUMPRODUCT((taxable-{0;24000;32333})*(taxable&gt;{0;24000;32333})*{0.10;0.15;0.05}) - 2400,
+    MAX(paye, 0)
+)</pre>
+      <div class="code-label">Make it a reusable function: Formulas → Name Manager → New. Name: PAYE_EX. Refers to:</div>
+<pre class="code">=LAMBDA(taxable,
+    MAX(SUMPRODUCT((taxable-{0;24000;32333})*(taxable&gt;{0;24000;32333})*{0.10;0.15;0.05}) - 2400, 0)
+)
+
+' then in any cell:
+=PAYE_EX(D2)</pre>
     </div>
 
-    <div id="analystList"></div>
+    <div class="card">
+      <h3>Advanced lookups</h3>
+<pre class="code">' Two-way lookup (row and column)
+=INDEX(C2:H20, MATCH(A25, B2:B20, 0), MATCH(B25, C1:H1, 0))
+
+' XLOOKUP with two criteria
+=XLOOKUP(1, (tblA[Customer]=A2) * (tblA[Month]=B2), tblA[Amount], 0)
+
+' Approximate match for banded rates (bands sorted ascending)
+=XLOOKUP(B2, bands[From], bands[Rate], , -1)
+
+' Wildcard match: any supplier name containing "Safari"
+=XLOOKUP("*Safari*", tblSuppliers[Name], tblSuppliers[PIN], "Not found", 2)
+
+' Sum across a condition on a calculated array
+=SUMPRODUCT((MONTH(tblSales[Date])=9) * (tblSales[Branch]="Nairobi") * tblSales[Amount])</pre>
+    </div>
 
     <div class="card">
-      <h3>Daily and weekly study routine</h3>
+      <h3>PivotTable mastery</h3>
+      <ol class="how-steps" style="font-size:13px;">
+        <li>Start from a Table (Ctrl+T) so the Pivot grows with your data; Insert → PivotTable.</li>
+        <li>Drag Branch to Rows, Month to Columns and Amount to Values. Change Value Field Settings from Sum to Count or Average when needed.</li>
+        <li>Right-click a date → Group to roll days up into months, quarters and years.</li>
+        <li>Value Field Settings → Show Values As → % of Column Total, or Difference From previous month, to analyse mix and growth.</li>
+        <li>Add Slicers and a Timeline (PivotTable Analyze) so anyone can filter by branch or period with one click, and connect them to several Pivots.</li>
+        <li>Add a calculated field (for example Margin = Sales − Cost) and a PivotChart for the dashboard.</li>
+        <li>Tick "Add this data to the Data Model" to pivot across several tables, and use GETPIVOTDATA to pull Pivot numbers into formatted reports.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Power Query — clean data once, refresh forever</h3>
+      <p>Data → Get Data brings in Excel files, CSVs, folders, PDFs and web pages. Every step you click is recorded and replays on Refresh, so next month's messy export cleans itself.</p>
       <ul class="plain">
-        <li><strong>Daily, 1 hour:</strong> 10 minutes recalling yesterday's formula from memory, 25 minutes learning one new function or feature, 25 minutes applying it to a mini-project.</li>
-        <li><strong>Weekend, 2 hours:</strong> one project block — build something end to end, even if small.</li>
-        <li><strong>End of every week:</strong> write three lines on what you learned and one thing that confused you; search for that one thing next week.</li>
-        <li><strong>End of every month:</strong> clean up one project and keep it as a portfolio piece.</li>
-        <li><strong>Pace:</strong> about three months gets most people to basic analyst-level skills. Prior spreadsheet experience shortens that; a busy job lengthens it.</li>
+        <li><strong>Everyday steps:</strong> remove columns, change data types, Trim and Clean text, split columns, fill down, replace values, filter rows.</li>
+        <li><strong>Reshape:</strong> Unpivot Columns turns month-per-column reports into tidy rows ready for a PivotTable.</li>
+        <li><strong>Combine:</strong> Append stacks tables (twelve monthly files into one); Merge joins tables like a database JOIN, replacing VLOOKUP at scale.</li>
+        <li><strong>Folder import:</strong> point at a folder of statements and Combine &amp; Transform loads every file, including next month's.</li>
+      </ul>
+<pre class="code">let
+    Source  = Excel.CurrentWorkbook(){[Name="tblSales"]}[Content],
+    Typed   = Table.TransformColumnTypes(Source,
+                 {{"Date", type date}, {"Amount", type number}}),
+    NoBlank = Table.SelectRows(Typed, each [Amount] &lt;&gt; null),
+    Trimmed = Table.TransformColumns(NoBlank, {{"Customer", Text.Trim, type text}}),
+    Grouped = Table.Group(Trimmed, {"Branch"},
+                 {{"Total", each List.Sum([Amount]), type number}})
+in
+    Grouped</pre>
+    </div>
+
+    <div class="card">
+      <h3>Power Pivot and DAX — a data model with measures</h3>
+      <p>Load tables into the Data Model, relate them (Sales → Calendar, Sales → Customers) and write measures that recalculate for every filter.</p>
+<pre class="code">Total Sales   := SUM(Sales[Amount])
+Total Cost    := SUM(Sales[Cost])
+Margin %      := DIVIDE([Total Sales] - [Total Cost], [Total Sales])
+Sales YTD     := TOTALYTD([Total Sales], 'Calendar'[Date])
+Sales LY      := CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Calendar'[Date]))
+Growth %      := DIVIDE([Total Sales] - [Sales LY], [Sales LY])
+Top Customers := CALCULATE([Total Sales], TOPN(5, ALL(Customers[Name]), [Total Sales]))</pre>
+    </div>
+
+    <div class="card">
+      <h3>Financial analysis toolkit</h3>
+      <p>Enter figures below to see the standard ratios an analyst checks first, with the Excel formula that produces each (inputs sit in B2:B10 in the order shown).</p>
+      <div class="demo" id="ratioDemo"></div>
+
+      <h3 style="margin-top:20px;">Investment and depreciation functions</h3>
+      <div style="overflow-x:auto;">
+      <table class="led">
+        <tr><th>Function</th><th>Syntax</th><th>Where you'd use it</th></tr>
+        <tr><td>NPV</td><td class="left"><code class="f">=NPV(rate, year1:yearN) + year0</code></td><td>Present value of future cash flows; add the year-0 outlay separately.</td></tr>
+        <tr><td>IRR / XIRR</td><td class="left"><code class="f">=XIRR(values, dates)</code></td><td>Return on a project; XIRR handles irregular dates.</td></tr>
+        <tr><td>SLN</td><td class="left"><code class="f">=SLN(cost, salvage, life)</code></td><td>Straight-line depreciation for accounting.</td></tr>
+        <tr><td>DB / DDB</td><td class="left"><code class="f">=DB(cost, salvage, life, period)</code></td><td>Reducing-balance depreciation. For Kenyan tax, use a rate column per KRA wear-and-tear class and confirm the current rates on the KRA site.</td></tr>
+        <tr><td>FV / RATE / NPER</td><td class="left"><code class="f">=FV(rate, nper, pmt, pv)</code></td><td>Savings goals, sinking funds, break-even interest rate.</td></tr>
+        <tr><td>CUMIPMT / CUMPRINC</td><td class="left"><code class="f">=CUMIPMT(rate, nper, pv, 1, 12, 0)</code></td><td>Interest or principal paid over a period, for loan disclosures.</td></tr>
+      </table>
+      </div>
+
+      <h3 style="margin-top:20px;">Budget versus actual and variance analysis</h3>
+<pre class="code">Variance (KES):   =C2 - B2                       (actual - budget)
+Variance %:       =IFERROR((C2 - B2) / B2, 0)
+Favourable?       =IF(OR(AND(A2="Income", D2&gt;=0), AND(A2="Expense", D2&lt;=0)), "Fav", "Adv")
+Year to date:     =SUMIFS(Actual[Amount], Actual[Account], A2, Actual[Date], "&lt;="&amp;TODAY())
+Run-rate forecast: =C2 / MONTH(TODAY()) * 12</pre>
+
+      <h3 style="margin-top:20px;">13-week cash-flow forecast layout</h3>
+      <ul class="plain">
+        <li>Rows: opening cash, receipts (customers, other), payments (suppliers, payroll, PAYE/VAT/NSSF dates, rent, loan instalments), net movement, closing cash.</li>
+        <li>Columns: week-ending dates generated with <code class="f">=B1+7</code>.</li>
+        <li>Pull receipts and payments from your invoice and bill ageing using SUMIFS on due dates, then flag any week where closing cash falls below your minimum.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Cleaning and checking data</h3>
+      <div style="overflow-x:auto;">
+      <table class="led">
+        <tr><th>Problem</th><th>Fix</th></tr>
+        <tr><td>Extra spaces, odd characters</td><td class="left"><code class="f">=TRIM(CLEAN(A2))</code></td></tr>
+        <tr><td>Numbers stored as text</td><td class="left"><code class="f">=VALUE(A2)</code> or multiply the column by 1 with Paste Special</td></tr>
+        <tr><td>Full name in one cell</td><td class="left"><code class="f">=LEFT(A2, FIND(" ", A2)-1)</code> or Flash Fill (Ctrl+E)</td></tr>
+        <tr><td>Duplicates</td><td class="left">Conditional Formatting → Duplicate Values, then Data → Remove Duplicates</td></tr>
+        <tr><td>Overdue and unpaid rows</td><td class="left">Conditional Formatting rule: <code class="f">=AND($E2&lt;TODAY(), $F2&lt;&gt;"Paid")</code></td></tr>
+        <tr><td>Missing data</td><td class="left"><code class="f">=COUNTBLANK(A2:A500)</code> and Go To Special → Blanks</td></tr>
+        <tr><td>Bad entries at source</td><td class="left">Data Validation (lists, whole numbers, dates) with an error alert</td></tr>
+        <tr><td>Formula errors</td><td class="left">Formulas → Error Checking; wrap lookups in <code class="f">IFERROR</code>; trace with Trace Precedents</td></tr>
+      </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>VBA essentials</h3>
+      <p>Record a macro first (View → Macros → Record), read the code it creates, then edit it. Save workbooks that contain macros as .xlsm and only enable macros from sources you trust.</p>
+<pre class="code">Sub FormatAllSheets()
+    Dim ws As Worksheet
+    For Each ws In ThisWorkbook.Worksheets
+        ws.Rows(1).Font.Bold = True
+        ws.Rows(1).Interior.Color = RGB(22, 48, 42)
+        ws.Rows(1).Font.Color = vbWhite
+        ws.Columns.AutoFit
+    Next ws
+End Sub
+
+Sub MonthlyBackup()
+    ThisWorkbook.SaveCopyAs ThisWorkbook.Path &amp; "\Backup_" &amp; Format(Date, "yyyy-mm-dd") &amp; ".xlsx"
+End Sub</pre>
+    </div>
+
+    <div class="card">
+      <h3>Model design and dashboard rules</h3>
+      <ul class="plain">
+        <li><strong>One direction of flow:</strong> Inputs → Calculations → Outputs, on separate sheets or clearly separated blocks.</li>
+        <li><strong>Colour code:</strong> blue font for inputs, black for formulas, green for links to other sheets.</li>
+        <li><strong>No hard-coded numbers inside formulas.</strong> Put rates and thresholds in labelled cells; tax rates change every Finance Act.</li>
+        <li><strong>Use Tables and structured references</strong> (<code class="f">tblSales[Amount]</code>) so ranges never go stale.</li>
+        <li><strong>Check cells:</strong> debits = credits, balance sheet balances, subtotals agree to totals, each shown as a TRUE/FALSE check.</li>
+        <li><strong>Avoid volatile functions</strong> (OFFSET, INDIRECT, TODAY in thousands of cells) in big models; they slow recalculation.</li>
+        <li><strong>Dashboards:</strong> three to five KPI cards on top, one trend chart, one breakdown chart, slicers on the side; every chart answers one question and has a clear title.</li>
+        <li><strong>Protect and document:</strong> a "Read me" sheet with purpose, owner, date and assumptions; lock formula cells.</li>
       </ul>
     </div>
   </section>
 
-  <!-- ============ EXCEL PROJECTS ============ -->
-  <section class="pane" id="projects">
+      <section id="module-projects" class="module-panel panel-anim hidden lg lg-panel">
     <h2 class="page-head">Seven Excel projects</h2>
     <p class="page-head-sub">Each project has a working demo so you can see exactly what the finished sheet should do. Play with it, then open "Build it in Excel" and rebuild it yourself, cell by cell.</p>
 
@@ -573,7 +1814,7 @@ End Sub</pre>
       <h3>Loan management system</h3>
       <p>Enter the loan, and the sheet produces the monthly instalment, the full repayment schedule and the totals. Compare reducing-balance with flat-rate to see why the interest differs.</p>
       <div class="skills"><span class="req-chip">PMT</span><span class="req-chip">IPMT</span><span class="req-chip">PPMT</span><span class="req-chip">EDATE</span><span class="req-chip">Repayment tracking</span></div>
-      <div class="demo" id="loanDemo"></div>
+      <p><button class="btn primary" type="button" data-goto="loan">Open the Loan Calculator module</button></p>
       <details class="build">
         <summary>Build it in Excel</summary>
         <ol>
@@ -625,199 +1866,7 @@ Balance:     =SUM(INDEX(F2#, , 6))</pre>
     </article>
   </section>
 
-  <!-- ============ ADVANCED EXCEL ============ -->
-  <section class="pane" id="advanced">
-    <h2 class="page-head">Advanced Excel for analysts and finance</h2>
-    <p class="page-head-sub">The techniques that separate a spreadsheet user from an analyst. Some functions below need Microsoft 365 or Excel 2021 or later; they are marked.</p>
-
-    <div class="card">
-      <h3>Dynamic array functions (Microsoft 365 / Excel 2021+)</h3>
-      <p>These return many results at once and "spill" into neighbouring cells. Refer to a spilled result with the # sign, for example <code class="f">=SUM(E2#)</code>.</p>
-      <div style="overflow-x:auto;">
-      <table class="led">
-        <tr><th>Function</th><th>Syntax</th><th>Where you'd use it</th></tr>
-        <tr><td>FILTER</td><td class="left"><code class="f">=FILTER(tblSales, tblSales[Branch]="Nairobi", "None")</code></td><td>All rows for one branch, customer or month.</td></tr>
-        <tr><td>SORT / SORTBY</td><td class="left"><code class="f">=SORTBY(tblSales, tblSales[Amount], -1)</code></td><td>Largest sales first, without touching the source.</td></tr>
-        <tr><td>UNIQUE</td><td class="left"><code class="f">=UNIQUE(tblSales[Customer])</code></td><td>A list of distinct customers or suppliers.</td></tr>
-        <tr><td>SEQUENCE</td><td class="left"><code class="f">=SEQUENCE(12)</code></td><td>Month numbers or schedule row numbers with no typing.</td></tr>
-        <tr><td>XMATCH</td><td class="left"><code class="f">=XMATCH(value, range, 0)</code></td><td>Modern MATCH with reverse search and wildcards.</td></tr>
-        <tr><td>TAKE / DROP</td><td class="left"><code class="f">=TAKE(SORTBY(tblSales, tblSales[Amount], -1), 5)</code></td><td>Top-5 lists; skip header or footer rows.</td></tr>
-        <tr><td>VSTACK / HSTACK</td><td class="left"><code class="f">=VSTACK(Nairobi!A2:D50, Mombasa!A2:D50)</code></td><td>Combine branch sheets into one list.</td></tr>
-        <tr><td>TEXTSPLIT / TEXTBEFORE</td><td class="left"><code class="f">=TEXTSPLIT(A2, " ")</code></td><td>Split full names or narrations into columns.</td></tr>
-        <tr><td>GROUPBY / PIVOTBY</td><td class="left"><code class="f">=GROUPBY(tblSales[Branch], tblSales[Amount], SUM)</code></td><td>Formula-driven summaries; available only in recent Microsoft 365 builds.</td></tr>
-      </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>LET and LAMBDA — readable, reusable formulas</h3>
-      <p>LET gives names to intermediate results so long formulas become readable. LAMBDA turns a formula into your own function.</p>
-      <div class="code-label">PAYE-style calculation using LET (example bands, same as the Taxes tab)</div>
-<pre class="code">=LET(
-    gross,   B2,
-    nssf,    MIN(gross*6%, 4320),
-    taxable, gross - nssf,
-    paye,    SUMPRODUCT((taxable-{0;24000;32333})*(taxable&gt;{0;24000;32333})*{0.10;0.15;0.05}) - 2400,
-    MAX(paye, 0)
-)</pre>
-      <div class="code-label">Make it a reusable function: Formulas → Name Manager → New. Name: PAYE_EX. Refers to:</div>
-<pre class="code">=LAMBDA(taxable,
-    MAX(SUMPRODUCT((taxable-{0;24000;32333})*(taxable&gt;{0;24000;32333})*{0.10;0.15;0.05}) - 2400, 0)
-)
-
-' then in any cell:
-=PAYE_EX(D2)</pre>
-    </div>
-
-    <div class="card">
-      <h3>Advanced lookups</h3>
-<pre class="code">' Two-way lookup (row and column)
-=INDEX(C2:H20, MATCH(A25, B2:B20, 0), MATCH(B25, C1:H1, 0))
-
-' XLOOKUP with two criteria
-=XLOOKUP(1, (tblA[Customer]=A2) * (tblA[Month]=B2), tblA[Amount], 0)
-
-' Approximate match for banded rates (bands sorted ascending)
-=XLOOKUP(B2, bands[From], bands[Rate], , -1)
-
-' Wildcard match: any supplier name containing "Safari"
-=XLOOKUP("*Safari*", tblSuppliers[Name], tblSuppliers[PIN], "Not found", 2)
-
-' Sum across a condition on a calculated array
-=SUMPRODUCT((MONTH(tblSales[Date])=9) * (tblSales[Branch]="Nairobi") * tblSales[Amount])</pre>
-    </div>
-
-    <div class="card">
-      <h3>PivotTable mastery</h3>
-      <ol class="how-steps" style="font-size:13px;">
-        <li>Start from a Table (Ctrl+T) so the Pivot grows with your data; Insert → PivotTable.</li>
-        <li>Drag Branch to Rows, Month to Columns and Amount to Values. Change Value Field Settings from Sum to Count or Average when needed.</li>
-        <li>Right-click a date → Group to roll days up into months, quarters and years.</li>
-        <li>Value Field Settings → Show Values As → % of Column Total, or Difference From previous month, to analyse mix and growth.</li>
-        <li>Add Slicers and a Timeline (PivotTable Analyze) so anyone can filter by branch or period with one click, and connect them to several Pivots.</li>
-        <li>Add a calculated field (for example Margin = Sales − Cost) and a PivotChart for the dashboard.</li>
-        <li>Tick "Add this data to the Data Model" to pivot across several tables, and use GETPIVOTDATA to pull Pivot numbers into formatted reports.</li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <h3>Power Query — clean data once, refresh forever</h3>
-      <p>Data → Get Data brings in Excel files, CSVs, folders, PDFs and web pages. Every step you click is recorded and replays on Refresh, so next month's messy export cleans itself.</p>
-      <ul class="plain">
-        <li><strong>Everyday steps:</strong> remove columns, change data types, Trim and Clean text, split columns, fill down, replace values, filter rows.</li>
-        <li><strong>Reshape:</strong> Unpivot Columns turns month-per-column reports into tidy rows ready for a PivotTable.</li>
-        <li><strong>Combine:</strong> Append stacks tables (twelve monthly files into one); Merge joins tables like a database JOIN, replacing VLOOKUP at scale.</li>
-        <li><strong>Folder import:</strong> point at a folder of statements and Combine &amp; Transform loads every file, including next month's.</li>
-      </ul>
-<pre class="code">let
-    Source  = Excel.CurrentWorkbook(){[Name="tblSales"]}[Content],
-    Typed   = Table.TransformColumnTypes(Source,
-                 {{"Date", type date}, {"Amount", type number}}),
-    NoBlank = Table.SelectRows(Typed, each [Amount] &lt;&gt; null),
-    Trimmed = Table.TransformColumns(NoBlank, {{"Customer", Text.Trim, type text}}),
-    Grouped = Table.Group(Trimmed, {"Branch"},
-                 {{"Total", each List.Sum([Amount]), type number}})
-in
-    Grouped</pre>
-    </div>
-
-    <div class="card">
-      <h3>Power Pivot and DAX — a data model with measures</h3>
-      <p>Load tables into the Data Model, relate them (Sales → Calendar, Sales → Customers) and write measures that recalculate for every filter.</p>
-<pre class="code">Total Sales   := SUM(Sales[Amount])
-Total Cost    := SUM(Sales[Cost])
-Margin %      := DIVIDE([Total Sales] - [Total Cost], [Total Sales])
-Sales YTD     := TOTALYTD([Total Sales], 'Calendar'[Date])
-Sales LY      := CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Calendar'[Date]))
-Growth %      := DIVIDE([Total Sales] - [Sales LY], [Sales LY])
-Top Customers := CALCULATE([Total Sales], TOPN(5, ALL(Customers[Name]), [Total Sales]))</pre>
-    </div>
-
-    <div class="card">
-      <h3>Financial analysis toolkit</h3>
-      <p>Enter figures below to see the standard ratios an analyst checks first, with the Excel formula that produces each (inputs sit in B2:B10 in the order shown).</p>
-      <div class="demo" id="ratioDemo"></div>
-
-      <h3 style="margin-top:20px;">Investment and depreciation functions</h3>
-      <div style="overflow-x:auto;">
-      <table class="led">
-        <tr><th>Function</th><th>Syntax</th><th>Where you'd use it</th></tr>
-        <tr><td>NPV</td><td class="left"><code class="f">=NPV(rate, year1:yearN) + year0</code></td><td>Present value of future cash flows; add the year-0 outlay separately.</td></tr>
-        <tr><td>IRR / XIRR</td><td class="left"><code class="f">=XIRR(values, dates)</code></td><td>Return on a project; XIRR handles irregular dates.</td></tr>
-        <tr><td>SLN</td><td class="left"><code class="f">=SLN(cost, salvage, life)</code></td><td>Straight-line depreciation for accounting.</td></tr>
-        <tr><td>DB / DDB</td><td class="left"><code class="f">=DB(cost, salvage, life, period)</code></td><td>Reducing-balance depreciation. For Kenyan tax, use a rate column per KRA wear-and-tear class and confirm the current rates on the KRA site.</td></tr>
-        <tr><td>FV / RATE / NPER</td><td class="left"><code class="f">=FV(rate, nper, pmt, pv)</code></td><td>Savings goals, sinking funds, break-even interest rate.</td></tr>
-        <tr><td>CUMIPMT / CUMPRINC</td><td class="left"><code class="f">=CUMIPMT(rate, nper, pv, 1, 12, 0)</code></td><td>Interest or principal paid over a period, for loan disclosures.</td></tr>
-      </table>
-      </div>
-
-      <h3 style="margin-top:20px;">Budget versus actual and variance analysis</h3>
-<pre class="code">Variance (KES):   =C2 - B2                       (actual - budget)
-Variance %:       =IFERROR((C2 - B2) / B2, 0)
-Favourable?       =IF(OR(AND(A2="Income", D2&gt;=0), AND(A2="Expense", D2&lt;=0)), "Fav", "Adv")
-Year to date:     =SUMIFS(Actual[Amount], Actual[Account], A2, Actual[Date], "&lt;="&amp;TODAY())
-Run-rate forecast: =C2 / MONTH(TODAY()) * 12</pre>
-
-      <h3 style="margin-top:20px;">13-week cash-flow forecast layout</h3>
-      <ul class="plain">
-        <li>Rows: opening cash, receipts (customers, other), payments (suppliers, payroll, PAYE/VAT/NSSF dates, rent, loan instalments), net movement, closing cash.</li>
-        <li>Columns: week-ending dates generated with <code class="f">=B1+7</code>.</li>
-        <li>Pull receipts and payments from your invoice and bill ageing using SUMIFS on due dates, then flag any week where closing cash falls below your minimum.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h3>Cleaning and checking data</h3>
-      <div style="overflow-x:auto;">
-      <table class="led">
-        <tr><th>Problem</th><th>Fix</th></tr>
-        <tr><td>Extra spaces, odd characters</td><td class="left"><code class="f">=TRIM(CLEAN(A2))</code></td></tr>
-        <tr><td>Numbers stored as text</td><td class="left"><code class="f">=VALUE(A2)</code> or multiply the column by 1 with Paste Special</td></tr>
-        <tr><td>Full name in one cell</td><td class="left"><code class="f">=LEFT(A2, FIND(" ", A2)-1)</code> or Flash Fill (Ctrl+E)</td></tr>
-        <tr><td>Duplicates</td><td class="left">Conditional Formatting → Duplicate Values, then Data → Remove Duplicates</td></tr>
-        <tr><td>Overdue and unpaid rows</td><td class="left">Conditional Formatting rule: <code class="f">=AND($E2&lt;TODAY(), $F2&lt;&gt;"Paid")</code></td></tr>
-        <tr><td>Missing data</td><td class="left"><code class="f">=COUNTBLANK(A2:A500)</code> and Go To Special → Blanks</td></tr>
-        <tr><td>Bad entries at source</td><td class="left">Data Validation (lists, whole numbers, dates) with an error alert</td></tr>
-        <tr><td>Formula errors</td><td class="left">Formulas → Error Checking; wrap lookups in <code class="f">IFERROR</code>; trace with Trace Precedents</td></tr>
-      </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>VBA essentials</h3>
-      <p>Record a macro first (View → Macros → Record), read the code it creates, then edit it. Save workbooks that contain macros as .xlsm and only enable macros from sources you trust.</p>
-<pre class="code">Sub FormatAllSheets()
-    Dim ws As Worksheet
-    For Each ws In ThisWorkbook.Worksheets
-        ws.Rows(1).Font.Bold = True
-        ws.Rows(1).Interior.Color = RGB(22, 48, 42)
-        ws.Rows(1).Font.Color = vbWhite
-        ws.Columns.AutoFit
-    Next ws
-End Sub
-
-Sub MonthlyBackup()
-    ThisWorkbook.SaveCopyAs ThisWorkbook.Path &amp; "\Backup_" &amp; Format(Date, "yyyy-mm-dd") &amp; ".xlsx"
-End Sub</pre>
-    </div>
-
-    <div class="card">
-      <h3>Model design and dashboard rules</h3>
-      <ul class="plain">
-        <li><strong>One direction of flow:</strong> Inputs → Calculations → Outputs, on separate sheets or clearly separated blocks.</li>
-        <li><strong>Colour code:</strong> blue font for inputs, black for formulas, green for links to other sheets.</li>
-        <li><strong>No hard-coded numbers inside formulas.</strong> Put rates and thresholds in labelled cells; tax rates change every Finance Act.</li>
-        <li><strong>Use Tables and structured references</strong> (<code class="f">tblSales[Amount]</code>) so ranges never go stale.</li>
-        <li><strong>Check cells:</strong> debits = credits, balance sheet balances, subtotals agree to totals, each shown as a TRUE/FALSE check.</li>
-        <li><strong>Avoid volatile functions</strong> (OFFSET, INDIRECT, TODAY in thousands of cells) in big models; they slow recalculation.</li>
-        <li><strong>Dashboards:</strong> three to five KPI cards on top, one trend chart, one breakdown chart, slicers on the side; every chart answers one question and has a clear title.</li>
-        <li><strong>Protect and document:</strong> a "Read me" sheet with purpose, owner, date and assumptions; lock formula cells.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ CAREER ============ -->
-  <section class="pane" id="career">
+      <section id="module-career" class="module-panel panel-anim hidden lg lg-panel">
     <h2 class="page-head">From Excel to a data analyst career</h2>
     <p class="page-head-sub">What to add after Excel, how to prove your skills, where to look for work, and how to become an Excel instructor.</p>
 
@@ -930,8 +1979,7 @@ ORDER  BY total_sales DESC;</pre>
     </div>
   </section>
 
-  <!-- ============ RESOURCES ============ -->
-  <section class="pane" id="resources">
+      <section id="module-resources" class="module-panel panel-anim hidden lg lg-panel">
     <h2 class="page-head">Resources to go deeper</h2>
 
     <div class="card">
@@ -954,64 +2002,15 @@ ORDER  BY total_sales DESC;</pre>
     </div>
   </section>
 
-  <!-- ============ MY PROGRESS ============ -->
-  <section class="pane" id="progress">
-    <h2 class="page-head">My progress and notes</h2>
-    <p class="page-head-sub">Every module has a notes box at the bottom. Set its status as you learn; everything is collected here.</p>
+    </main>
+  </div>
 
-    <div class="progress-strip">
-      <span id="notesLabel">0 / 0 modules completed</span>
-      <div class="progress-track"><div class="progress-fill" id="notesFill"></div></div>
-    </div>
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT LOGIC (Wrapped cleanly in DOMContentLoaded)    -->
+  <!-- ========================================================= -->
+  
 
-    <div class="card">
-      <div style="overflow-x:auto;"><table class="led" id="progressTable"></table></div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-        <button class="btn primary" type="button" id="notesDownload">Download all my notes (.txt)</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SETTINGS ============ -->
-  <section class="pane" id="settings">
-    <h2 class="page-head">Settings</h2>
-    <p class="page-head-sub">Change how the page looks. Your choices are saved on this device.</p>
-
-    <div class="card">
-      <h3>Appearance</h3>
-      <div class="settings-grid">
-        <div class="field">
-          <label for="setFont">Font</label>
-          <select id="setFont" class="tool-input"></select>
-        </div>
-        <div class="field">
-          <label for="setSize">Text size: <span class="settings-value" id="setSizeVal">100%</span></label>
-          <input type="range" id="setSize" min="80" max="150" step="5" value="100">
-        </div>
-        <div class="field">
-          <label for="setWidth">Page width</label>
-          <select id="setWidth" class="tool-input">
-            <option value="full">Full page</option>
-            <option value="narrow">Comfortable (narrow column)</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn" type="button" id="setReset">Reset to defaults</button>
-
-      <div class="settings-preview">
-        <h4>Preview</h4>
-        <p>Dr Cash &nbsp;1,250,000 &nbsp;·&nbsp; Cr Sales &nbsp;1,250,000 — the quick brown fox jumps over the lazy dog. 0123456789</p>
-      </div>
-    </div>
-  </section>
-
-</main>
-</div>
-
-</div><!-- /.layout -->
-
-<footer>THE LEDGER &middot; A SELF-PACED KENYA ACCOUNTING &amp; DATA ANALYST PRIMER</footer>
-
-<script src="script.js"></script>
+  
+  <script src="script.js"></script>
 </body>
 </html>
