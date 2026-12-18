@@ -160,13 +160,19 @@
           </svg>
         </button>
 
-        <h3 class="login-serif text-xl font-bold text-slate-900 mb-6">Login</h3>
+        <h3 id="loginTitle" class="login-serif text-xl font-bold text-slate-900 mb-6">Login</h3>
 
         <form id="loginForm" class="space-y-4" novalidate>
           <!-- Email Input -->
           <div>
             <label for="loginEmail" class="sr-only">Email Address</label>
             <input id="loginEmail" type="email" value="adminacaciabooks@gmail.com" placeholder="Email address"
+              class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition" />
+          </div>
+
+          <div id="loginNameWrap" class="hidden">
+            <label for="loginName" class="sr-only">Your name</label>
+            <input id="loginName" type="text" placeholder="Your name"
               class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition" />
           </div>
 
@@ -211,8 +217,13 @@
           <!-- Full-width Royal Blue Login Button -->
           <button type="submit"
             class="w-full rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-[#1E40AF] py-2.5 text-sm font-bold text-white shadow-sm transition cursor-pointer">
-            Login
+            <span id="loginSubmitLabel">Login</span>
           </button>
+          <p class="text-center text-xs text-slate-500">
+            <span id="loginToggleText">New here?</span>
+            <button id="loginModeBtn" type="button" class="font-semibold text-[#2563EB] hover:underline">Create account</button>
+            <span class="block mt-1 text-[10px] text-slate-400">Same email + password as Sweet Flowers and learn-to-code.</span>
+          </p>
 
           <!-- Forgot Password Link -->
           <div class="pt-1">
@@ -2019,6 +2030,7 @@ ORDER  BY total_sales DESC;</pre>
   
 
   
+  <script src="acacia-cloud.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

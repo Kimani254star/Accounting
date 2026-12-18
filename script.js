@@ -347,8 +347,74 @@
         loginGate.classList.remove('opacity-0', 'pointer-events-none');
       }
 
-      function completeLogin(email, company, role, remember) {
-        var user = { email: email, company: company, role: role, ts: Date.now() };
+      // ---- Cloud: same Supabase project / login as Sweet Flowers + learn-to-code ----
+      var origSetItem = Storage.prototype.setItem;   // untouched setter (does not trigger sync)
+      var CLOUD_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+      var USERS_KEY = 'ledger_users_v1';
+      var cloudReady = function () { return typeof AcaciaCloud !== 'undefined'; };
+      var cloudDataKey = function (cid) { return 'ledger_cloud_v1_' + cid; };
+      // what gets saved to the cloud: schedule progress, module notes and posted journal entries
+      var SYNC_FIELDS = { 'kenya-accountant-progress': 'schedule', 'ledger-module-notes-v1': 'notes', 'ledger-journal-v1': 'journal' };
+      var SYNC_KEYS = Object.keys(SYNC_FIELDS);
+      var cloudUser = null;
+      var loginMode = 'login';
+
+      function buildBlob() {
+        var o = {};
+        SYNC_KEYS.forEach(function (k) {
+          try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v != null) o[SYNC_FIELDS[k]] = v; } catch (e) {}
+        });
+        return JSON.stringify(o);
+      }
+      function pushCloud() {
+        if (!cloudUser || !CLOUD_ID_RE.test(cloudUser.companyId || '')) return;
+        try { localStorage.setItem(cloudDataKey(cloudUser.companyId), buildBlob()); } catch (e) {}
+      }
+      if (cloudReady()) {
+        AcaciaCloud.init({ app: 'ledger', dataKey: cloudDataKey });
+        var cloudSetItem = Storage.prototype.setItem;   // the cloud layer's wrapper
+        Storage.prototype.setItem = function (k) {
+          cloudSetItem.apply(this, arguments);
+          if (this === window.localStorage && SYNC_KEYS.indexOf(k) > -1) pushCloud();
+        };
+        AcaciaCloud.onRemote(
+          function () {   // a newer cloud copy arrived: write it into the keys the app reads
+            if (!cloudUser) return;
+            try {
+              var d = JSON.parse(localStorage.getItem(cloudDataKey(cloudUser.companyId)) || 'null') || {};
+              SYNC_KEYS.forEach(function (k) { if (d[SYNC_FIELDS[k]] != null) origSetItem.call(localStorage, k, JSON.stringify(d[SYNC_FIELDS[k]])); });
+            } catch (e) {}
+          },
+          function () { location.reload(); }   // runs only when you are not typing in a field
+        );
+      }
+
+      async function startCloud(user) {
+        if (!cloudReady() || !user || !CLOUD_ID_RE.test(user.companyId || '')) return 'local';
+        cloudUser = user;
+        // first time this browser meets this account: offer its existing progress to the merge instead of being replaced by the cloud copy
+        var ck = cloudDataKey(user.companyId), seed = buildBlob();
+        if (localStorage.getItem(ck) == null && seed !== '{}') {
+          origSetItem.call(localStorage, ck, seed);
+          origSetItem.call(localStorage, 'acx_dirty_ledger_' + user.companyId, '1');
+        }
+        return AcaciaCloud.start(user);
+      }
+
+      function setLoginMode(m) {
+        loginMode = m;
+        var signup = m === 'signup';
+        document.getElementById('loginTitle').textContent = signup ? 'Create account' : 'Login';
+        document.getElementById('loginSubmitLabel').textContent = signup ? 'Create account' : 'Login';
+        document.getElementById('loginToggleText').textContent = signup ? 'Already have a login?' : 'New here?';
+        document.getElementById('loginModeBtn').textContent = signup ? 'Login' : 'Create account';
+        document.getElementById('loginNameWrap').classList.toggle('hidden', !signup);
+        loginError.classList.add('hidden');
+      }
+      function loginFail(msg) { loginError.textContent = msg; loginError.classList.remove('hidden'); }
+
+      function completeLogin(email, company, role, remember, extra) {
+        var user = Object.assign({ email: email, company: company, role: role, ts: Date.now() }, extra || {});
         try {
           localStorage.removeItem(SESSION_KEY);
           sessionStorage.removeItem(SESSION_KEY);
@@ -363,7 +429,7 @@
         applyUserToSidebar(user);
         loginError.classList.add('hidden');
         hideLoginGate();
-        showToast('Welcome back, ' + company + '!');
+        showToast('Welcome back, ' + (user.name || company) + '!');
       }
 
       // Check existing saved session
@@ -374,32 +440,77 @@
           if (savedUser && savedUser.email) {
             applyUserToSidebar(savedUser);
             loginGate.classList.add('hidden', 'opacity-0', 'pointer-events-none');
+            if (savedUser.companyId) {
+              startCloud(savedUser).then(function (st) {
+                if (String(st).indexOf('blocked:') === 0) { showLoginGate(); loginFail(st.slice(8)); }
+              });
+            }
           }
         }
       } catch (err) {
         // Ignore parse/storage errors
       }
 
-      loginForm.addEventListener('submit', function (e) {
+      document.getElementById('loginModeBtn').addEventListener('click', function () {
+        setLoginMode(loginMode === 'login' ? 'signup' : 'login');
+      });
+
+      loginForm.addEventListener('submit', async function (e) {
         e.preventDefault();
-        var email = (loginEmail.value || '').trim();
+        var email = (loginEmail.value || '').trim().toLowerCase();
         var company = (loginCompany.value || '').trim();
         var password = loginPassword.value || '';
         var role = loginRole.value || 'Admin';
         var remember = loginRemember.checked;
+        var name = ((document.getElementById('loginName') || {}).value || '').trim();
 
-        if (!email || !company) {
-          loginError.textContent = 'Please enter both your email and company name.';
-          loginError.classList.remove('hidden');
-          return;
+        if (!email || !company) { loginFail('Please enter both your email and company name.'); return; }
+        if (!password) { loginFail('Please enter your password.'); loginPassword.focus(); return; }
+        if (!cloudReady()) { loginFail('The cloud script did not load. Check your connection and reload.'); return; }
+        if (loginMode === 'signup' && password.length < 6) { loginFail('Use a password of at least 6 characters.'); return; }
+
+        var btn = loginForm.querySelector('button[type="submit"]'), label = document.getElementById('loginSubmitLabel'), old = label.textContent;
+        btn.disabled = true; label.textContent = 'Please wait…';
+        try {
+          var user = null;
+          if (loginMode === 'signup') {
+            try {
+              var r = await AcaciaCloud.register({ company: company, name: name || company, email: email, password: password });
+              user = { name: name || company, email: email, role: role, companyId: r.companyId, company: company };
+              AcaciaCloud.cacheUser(USERS_KEY, { companyId: r.companyId, company: company, name: user.name, email: email, role: role, passwordHash: r.passwordHash, passwordSalt: r.passwordSalt });
+            } catch (err) {
+              loginFail(err.code === 'exists' ? 'That email already has a login (maybe from Sweet Flowers or learn-to-code). Use Login with the same password.' : (err.message || 'Could not create the account.'));
+              return;
+            }
+          } else {
+            try {
+              var u = await AcaciaCloud.signIn(email, password);
+              if (u) {
+                user = { name: u.name, email: u.email, role: role, companyId: u.companyId, company: company };
+                AcaciaCloud.cacheUser(USERS_KEY, { companyId: u.companyId, company: company, name: u.name, email: u.email, role: role, passwordHash: u.passwordHash, passwordSalt: u.passwordSalt });
+              }
+            } catch (err) {
+              if (err.code === 'blocked') { loginFail(err.message); return; }   // offline: fall through to this device's saved login
+            }
+            if (!user) {
+              var list = []; try { list = JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch (x) {}
+              for (var i = 0; i < list.length; i++) {
+                if (list[i].email === email && await AcaciaCloud.verifyLocal(list[i], password)) { user = { name: list[i].name, email: email, role: role, companyId: list[i].companyId, company: company }; break; }
+              }
+            }
+            if (!user) { loginFail('Invalid email or password. Use the same login as Sweet Flowers, or create an account.'); return; }
+          }
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          var before = buildBlob();
+          var st = await startCloud(user);
+          if (String(st).indexOf('blocked:') === 0) { loginFail(st.slice(8)); return; }
+          completeLogin(email, company, role, remember, { name: user.name, companyId: user.companyId });
+          loginPassword.value = '';
+          if (st === 'ok' && buildBlob() !== before) { showToast('Synced from your account'); setTimeout(function () { location.reload(); }, 600); }
+          else showToast(st === 'ok' ? 'Synced to your account' : 'Offline: saved on this device only');
+        } finally {
+          btn.disabled = false; label.textContent = old;
         }
-        if (!password) {
-          loginError.textContent = 'Please enter your password (or click Quick Demo Sign-In).';
-          loginError.classList.remove('hidden');
-          loginPassword.focus();
-          return;
-        }
-        completeLogin(email, company, role, remember);
       });
 
       quickDemoBtn.addEventListener('click', function () {
@@ -407,7 +518,7 @@
         var company = (loginCompany.value || '').trim() || 'Tech Guru Limited';
         var role = loginRole.value || 'Admin';
         loginPassword.value = 'demo1234';
-        completeLogin(email, company, role, loginRemember.checked);
+        completeLogin(email, company, role, loginRemember.checked);   // demo: this device only, no cloud sync
       });
 
       loginCloseBtn.addEventListener('click', function () {
@@ -422,6 +533,7 @@
       });
 
       signOutBtn.addEventListener('click', function () {
+        try { if (cloudReady()) AcaciaCloud.stop(); cloudUser = null; } catch (err) {}
         try {
           localStorage.removeItem(SESSION_KEY);
           sessionStorage.removeItem(SESSION_KEY);
